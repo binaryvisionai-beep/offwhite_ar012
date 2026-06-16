@@ -19,7 +19,7 @@ export function ParallaxImage({
   className,
   imgClassName,
   speed = 0.2,
-  overlay = true,
+  overlay = false,
   children,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);

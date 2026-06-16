@@ -51,28 +51,32 @@ export const HOME_SECTIONS = [
 
 export const SIGNATURE_DISHES = [
   {
-    name: "Truffle Burrata",
-    price: "₹895",
-    notes: "Heirloom Tomato · Basil · Aged Balsamic",
-    img: "dish1",
-  },
-  {
-    name: "Grilled Octopus",
+    name: "Gourmet Plated Course",
     price: "₹1,295",
-    notes: "Smoked Paprika · Lemon · Chickpea",
+    notes: "Chef's Selection · Seasonal Garnish · Wine Pairing",
+    img: "dish1",
+    category: "Main Course",
+  },
+  {
+    name: "Paneer Tikka",
+    price: "₹695",
+    notes: "Mint Chutney · Pickled Onion · Fresh Lime",
     img: "dish2",
+    category: "Starters",
   },
   {
-    name: "Lamb Rack",
+    name: "Fine Dining Special",
     price: "₹1,495",
-    notes: "Herb Crust · Red Wine Jus · Root Vegetables",
+    notes: "Seared Protein · Herb Crust · White Wine",
     img: "dish3",
+    category: "Main Course",
   },
   {
-    name: "Chocolate Dome",
+    name: "Signature Cocktail",
     price: "₹595",
-    notes: "Valrhona · Gold Leaf · Berry Coulis",
+    notes: "Craft Spirits · Fresh Garnish · Rooftop Views",
     img: "dish4",
+    category: "Cocktails",
   },
 ] as const;
 

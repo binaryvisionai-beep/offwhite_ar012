@@ -34,50 +34,51 @@ export function PageHero({
           className="absolute inset-0"
         >
           <img src={image} alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(212,184,150,0.1)_0%,transparent_55%)]" />
         </motion.div>
       </motion.div>
 
       <motion.div
         style={{ opacity }}
-        className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white"
+        className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
       >
-        <motion.div
-          initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ delay: 0.3, duration: 0.8, ease: EASE_LUXURY }}
-        >
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </motion.div>
-        <motion.h1
-          initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ delay: 0.5, duration: 1, ease: EASE_LUXURY }}
-          className="mt-6 heading-display text-[clamp(2.4rem,5.6vw,4.8rem)] max-w-4xl text-white"
-        >
-          {title}
-        </motion.h1>
-        {description && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75, duration: 0.8, ease: EASE_LUXURY }}
-            className="mt-7 max-w-2xl text-[16px] text-white/80 leading-[1.95] font-light"
+        <div className="hero-content-panel max-w-3xl px-8 py-10 lg:px-12 lg:py-11">
+          <motion.div
+            initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ delay: 0.3, duration: 0.8, ease: EASE_LUXURY }}
           >
-            {description}
-          </motion.p>
-        )}
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ delay: 0.5, duration: 1, ease: EASE_LUXURY }}
+            className="mt-6 heading-display text-[clamp(2.4rem,5.6vw,4.8rem)] max-w-4xl text-[var(--ink)] hero-legibility"
+          >
+            {title}
+          </motion.h1>
+          {description && (
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75, duration: 0.8, ease: EASE_LUXURY }}
+              className="mt-7 max-w-2xl mx-auto text-[16px] text-[var(--ink-muted)] leading-[1.95] font-light"
+            >
+              {description}
+            </motion.p>
+          )}
+        </div>
+
         <motion.nav
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.6 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.32em] text-white/70 flex items-center gap-3"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.32em] text-[var(--ink-muted)] flex items-center gap-3 hero-legibility px-4 py-2 rounded-sm bg-[var(--ivory)]/55 backdrop-blur-sm"
           aria-label="Breadcrumb"
         >
-          <Link to="/" data-cursor="hover" className="hover:text-white transition-colors duration-400">Home</Link>
-          <span aria-hidden className="text-[var(--gold-light)]">/</span>
-          <span className="text-white">{crumb}</span>
+          <Link to="/" className="hover:text-[var(--cocoa)] transition-colors duration-400">Home</Link>
+          <span aria-hidden className="text-[var(--gold)]">/</span>
+          <span className="text-[var(--ink)]">{crumb}</span>
         </motion.nav>
       </motion.div>
     </section>

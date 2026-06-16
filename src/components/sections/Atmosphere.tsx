@@ -50,7 +50,7 @@ export function Atmosphere() {
               speed={0.15}
             >
               <div className="absolute inset-0 flex items-center justify-center">
-                <LuxButton to="/gallery" variant="ghost-light" className="backdrop-blur-md bg-black/10">
+                <LuxButton to="/gallery" variant="outline">
                   <Play size={14} fill="currentColor" className="mr-2" /> Feel the Atmosphere
                 </LuxButton>
               </div>

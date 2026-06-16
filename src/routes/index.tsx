@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/sections/Hero";
+import { HomeCtaStrip } from "@/components/sections/HomeCtaStrip";
 import { Story } from "@/components/sections/Story";
 import { Dishes } from "@/components/sections/Dishes";
 import { Atmosphere } from "@/components/sections/Atmosphere";
@@ -30,6 +31,7 @@ function Home() {
     <>
       <SectionNav />
       <Hero />
+      <HomeCtaStrip />
       <Story />
       <Dishes />
       <Atmosphere />

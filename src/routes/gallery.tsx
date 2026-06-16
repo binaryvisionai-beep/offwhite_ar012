@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { GALLERY, IMG } from "@/lib/images";
+import { GALLERY, PAGE_HERO } from "@/lib/images";
 import { EASE_LUXURY } from "@/lib/motion";
 
 export const Route = createFileRoute("/gallery")({
@@ -17,9 +17,9 @@ export const Route = createFileRoute("/gallery")({
   component: GalleryPage,
 });
 
-type Cat = "All" | "Food" | "Interiors" | "Level 4" | "Level 5";
+type Cat = "All" | "Food" | "Drinks" | "Interiors" | "Level 4" | "Level 5" | "Events" | "Team";
 
-const CATS: Cat[] = ["All", "Food", "Interiors", "Level 4", "Level 5"];
+const CATS: Cat[] = ["All", "Food", "Drinks", "Interiors", "Level 4", "Level 5", "Events", "Team"];
 
 function GalleryPage() {
   const [cat, setCat] = useState<Cat>("All");
@@ -58,7 +58,7 @@ function GalleryPage() {
         eyebrow="Gallery"
         title={<>A Visual Journey<br />Through Off White</>}
         description="Food & drinks, interiors & ambience, Level 4 fine dining, and Level 5 celebrations."
-        image={IMG.mural}
+        image={PAGE_HERO.gallery}
         crumb="Gallery"
       />
 
@@ -70,9 +70,7 @@ function GalleryPage() {
                 key={c}
                 onClick={() => setCat(c)}
                 data-cursor="hover"
-                className={`lux-btn !px-6 !py-2.5 !text-[10px] !tracking-[0.26em] ${
-                  cat === c ? "lux-btn-gold" : "lux-btn-outline !border-[var(--border)] !text-[var(--ink-muted)] hover:!border-[var(--gold)]"
-                }`}
+                className={`lux-btn lux-btn-compact ${cat === c ? "lux-btn-gold" : "lux-btn-outline"}`}
               >
                 {c}
               </button>
@@ -131,7 +129,7 @@ function GalleryPage() {
             <button
               aria-label="Previous image"
               data-cursor="hover"
-              className="absolute left-4 lg:left-8 z-10 lux-btn lux-btn-ghost-light !p-3 hidden sm:flex"
+              className="absolute left-4 lg:left-8 z-10 lux-btn lux-btn-outline lux-btn-icon lux-btn-on-dark hidden sm:flex"
               onClick={(e) => { e.stopPropagation(); goPrev(); }}
             >
               <ChevronLeft size={24} />
@@ -140,7 +138,7 @@ function GalleryPage() {
             <button
               aria-label="Next image"
               data-cursor="hover"
-              className="absolute right-4 lg:right-8 z-10 lux-btn lux-btn-ghost-light !p-3 hidden sm:flex"
+              className="absolute right-4 lg:right-8 z-10 lux-btn lux-btn-outline lux-btn-icon lux-btn-on-dark hidden sm:flex"
               onClick={(e) => { e.stopPropagation(); goNext(); }}
             >
               <ChevronRight size={24} />

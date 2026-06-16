@@ -18,9 +18,9 @@ type LuxButtonProps = {
 
 const variantClass: Record<Variant, string> = {
   gold: "lux-btn lux-btn-gold",
-  primary: "lux-btn lux-btn-primary",
+  primary: "lux-btn lux-btn-gold",
   outline: "lux-btn lux-btn-outline",
-  "ghost-light": "lux-btn lux-btn-ghost-light",
+  "ghost-light": "lux-btn lux-btn-outline",
   ghost: "lux-btn lux-btn-ghost",
 };
 

@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TheSpaceRouteImport } from './routes/the-space'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ReservationsRouteImport } from './routes/reservations'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as Menu2RouteImport } from './routes/menu-2'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as Level5EventsRouteImport } from './routes/level-5-events'
@@ -29,9 +31,19 @@ const TheSpaceRoute = TheSpaceRouteImport.update({
   path: '/the-space',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReservationsRoute = ReservationsRouteImport.update({
   id: '/reservations',
   path: '/reservations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Menu2Route = Menu2RouteImport.update({
@@ -108,7 +120,9 @@ export interface FileRoutesByFullPath {
   '/level-5-events': typeof Level5EventsRoute
   '/menu': typeof MenuRoute
   '/menu-2': typeof Menu2Route
+  '/privacy': typeof PrivacyRoute
   '/reservations': typeof ReservationsRoute
+  '/terms': typeof TermsRoute
   '/the-space': typeof TheSpaceRoute
 }
 export interface FileRoutesByTo {
@@ -124,7 +138,9 @@ export interface FileRoutesByTo {
   '/level-5-events': typeof Level5EventsRoute
   '/menu': typeof MenuRoute
   '/menu-2': typeof Menu2Route
+  '/privacy': typeof PrivacyRoute
   '/reservations': typeof ReservationsRoute
+  '/terms': typeof TermsRoute
   '/the-space': typeof TheSpaceRoute
 }
 export interface FileRoutesById {
@@ -141,7 +157,9 @@ export interface FileRoutesById {
   '/level-5-events': typeof Level5EventsRoute
   '/menu': typeof MenuRoute
   '/menu-2': typeof Menu2Route
+  '/privacy': typeof PrivacyRoute
   '/reservations': typeof ReservationsRoute
+  '/terms': typeof TermsRoute
   '/the-space': typeof TheSpaceRoute
 }
 export interface FileRouteTypes {
@@ -159,7 +177,9 @@ export interface FileRouteTypes {
     | '/level-5-events'
     | '/menu'
     | '/menu-2'
+    | '/privacy'
     | '/reservations'
+    | '/terms'
     | '/the-space'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -175,7 +195,9 @@ export interface FileRouteTypes {
     | '/level-5-events'
     | '/menu'
     | '/menu-2'
+    | '/privacy'
     | '/reservations'
+    | '/terms'
     | '/the-space'
   id:
     | '__root__'
@@ -191,7 +213,9 @@ export interface FileRouteTypes {
     | '/level-5-events'
     | '/menu'
     | '/menu-2'
+    | '/privacy'
     | '/reservations'
+    | '/terms'
     | '/the-space'
   fileRoutesById: FileRoutesById
 }
@@ -208,7 +232,9 @@ export interface RootRouteChildren {
   Level5EventsRoute: typeof Level5EventsRoute
   MenuRoute: typeof MenuRoute
   Menu2Route: typeof Menu2Route
+  PrivacyRoute: typeof PrivacyRoute
   ReservationsRoute: typeof ReservationsRoute
+  TermsRoute: typeof TermsRoute
   TheSpaceRoute: typeof TheSpaceRoute
 }
 
@@ -221,11 +247,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TheSpaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reservations': {
       id: '/reservations'
       path: '/reservations'
       fullPath: '/reservations'
       preLoaderRoute: typeof ReservationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/menu-2': {
@@ -328,7 +368,9 @@ const rootRouteChildren: RootRouteChildren = {
   Level5EventsRoute: Level5EventsRoute,
   MenuRoute: MenuRoute,
   Menu2Route: Menu2Route,
+  PrivacyRoute: PrivacyRoute,
   ReservationsRoute: ReservationsRoute,
+  TermsRoute: TermsRoute,
   TheSpaceRoute: TheSpaceRoute,
 }
 export const routeTree = rootRouteImport

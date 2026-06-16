@@ -8,6 +8,7 @@ import { EASE_LUXURY } from "@/lib/motion";
 type FormData = {
   name: string;
   phone: string;
+  email: string;
   date: string;
   time: string;
   guests: string;
@@ -18,6 +19,7 @@ type FormData = {
 const initial: FormData = {
   name: "",
   phone: "",
+  email: "",
   date: "",
   time: "",
   guests: "",
@@ -42,7 +44,7 @@ export function ReservationForm({ compact = false }: { compact?: boolean }) {
     setStatus("loading");
 
     const msg = encodeURIComponent(
-      `Reservation Request — The Off White\n\nName: ${data.name}\nPhone: ${data.phone}\nDate: ${data.date}\nTime: ${data.time}\nGuests: ${data.guests}\nExperience: ${data.experience === "level5" ? "Level 5 Events" : "Level 4 Fine Dining"}\nSpecial Requests: ${data.requests || "None"}`,
+      `Reservation Request — The Off White\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email || "—"}\nDate: ${data.date}\nTime: ${data.time}\nGuests: ${data.guests}\nExperience: ${data.experience === "level5" ? "Level 5 Events" : "Level 4 Fine Dining"}\nSpecial Requests: ${data.requests || "None"}`,
     );
 
     setTimeout(() => {
@@ -69,10 +71,13 @@ export function ReservationForm({ compact = false }: { compact?: boolean }) {
         >
           <Check size={28} strokeWidth={1.5} />
         </motion.div>
-        <h3 className="mt-6 text-2xl italic text-[var(--ink)]">Request Sent</h3>
+        <h3 className="mt-6 text-2xl italic text-[var(--ink)]">Reservation Submitted</h3>
         <p className="mt-3 text-[15px] text-[var(--ink-muted)] max-w-sm font-light leading-[1.85]">
-          Thank you, {data.name}. We&apos;ve opened WhatsApp — our team will confirm shortly.
+          Thank you, {data.name}. We&apos;ll contact you shortly to confirm your table.
         </p>
+        <LuxButton type="button" variant="outline" className="mt-8" onClick={() => { setData(initial); setStatus("idle"); }}>
+          Close
+        </LuxButton>
       </motion.div>
     );
   }
@@ -93,6 +98,7 @@ export function ReservationForm({ compact = false }: { compact?: boolean }) {
           {focused === "name" && <span className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent" />}
         </div>
         <input className={inputCls} placeholder="Phone Number" value={data.phone} onChange={set("phone")} />
+        <input className={inputCls} type="email" placeholder="Email (optional)" value={data.email} onChange={set("email")} />
       </div>
 
       <div className={`grid grid-cols-1 ${compact ? "sm:grid-cols-3" : "md:grid-cols-3"} gap-5`}>
@@ -120,27 +126,11 @@ export function ReservationForm({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-8 py-2">
-        {[
-          { value: "level4", label: "Level 4 — Fine Dining" },
-          { value: "level5", label: "Level 5 — Events" },
-        ].map((opt) => (
-          <label
-            key={opt.value}
-            data-cursor="hover"
-            className={`flex items-center gap-3 cursor-pointer text-[15px] font-light transition-colors duration-400 ${
-              data.experience === opt.value ? "text-[var(--cocoa)]" : "text-[var(--ink-muted)]"
-            }`}
-          >
-            <span className={`flex h-5 w-5 items-center justify-center rounded-full border transition-all duration-400 ${
-              data.experience === opt.value ? "border-[var(--gold)] bg-[var(--gold)]/10" : "border-[var(--border)]"
-            }`}>
-              {data.experience === opt.value && <span className="h-2 w-2 rounded-full bg-[var(--gold)]" />}
-            </span>
-            <input type="radio" name="experience" value={opt.value} checked={data.experience === opt.value} onChange={set("experience")} className="sr-only" />
-            {opt.label}
-          </label>
-        ))}
+      <div className="relative">
+        <select className={inputCls + " appearance-none pr-10"} value={data.experience} onChange={set("experience")}>
+          <option value="level4">Level 4 — Fine Dining</option>
+          <option value="level5">Level 5 — Events</option>
+        </select>
       </div>
 
       {!compact && (
@@ -166,15 +156,23 @@ export function ReservationForm({ compact = false }: { compact?: boolean }) {
         )}
       </AnimatePresence>
 
-      <LuxButton type="submit" variant="gold" disabled={status === "loading"} className="w-full !py-4">
-        {status === "loading" ? (
-          <span className="inline-flex items-center gap-2">
-            <Loader2 size={16} className="animate-spin" /> Sending…
-          </span>
-        ) : (
-          "Reserve My Experience"
-        )}
-      </LuxButton>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <LuxButton type="submit" variant="gold" disabled={status === "loading"} className="flex-1 !py-4">
+          {status === "loading" ? (
+            <span className="inline-flex items-center gap-2">
+              <Loader2 size={16} className="animate-spin" /> Sending…
+            </span>
+          ) : (
+            "Reserve"
+          )}
+        </LuxButton>
+        <LuxButton type="button" variant="outline" className="flex-1 !py-4" onClick={() => { setData(initial); setStatus("idle"); }}>
+          Cancel
+        </LuxButton>
+        <LuxButton href={`https://wa.me/${SITE.whatsapp}`} external variant="outline" className="flex-1 !py-4">
+          WhatsApp
+        </LuxButton>
+      </div>
     </form>
   );
 }

@@ -6,9 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Dishes } from "@/components/sections/Dishes";
-import { IMG } from "@/lib/images";
-
-const dining = IMG.dining;
+import { IMG, PAGE_HERO } from "@/lib/images";
 const seabass = IMG.dish3;
 const octopus = IMG.dish2;
 const ravioli = IMG.dish1;
@@ -273,9 +271,26 @@ function MenuPage() {
   const [active, setActive] = useState(SECTIONS[0].id);
   const [selected, setSelected] = useState<Item | null>(null);
   const [hovered, setHovered] = useState<Item | null>(null);
+  const [query, setQuery] = useState("");
+  const [diet, setDiet] = useState<"all" | "veg" | "vegan" | "gf">("all");
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const listRef = useRef<HTMLDivElement>(null);
   const section = SECTIONS.find((s) => s.id === active)!;
+
+  const matchesDiet = (item: Item) => {
+    if (diet === "all") return true;
+    const text = `${item.notes} ${item.allergens}`.toLowerCase();
+    if (diet === "gf") return !text.includes("gluten");
+    if (diet === "vegan") return text.includes("vegan") || (!text.includes("dairy") && !text.includes("fish") && !text.includes("egg"));
+    if (diet === "veg") return !text.includes("fish") && !text.includes("tuna") && !text.includes("octopus") && !text.includes("lamb") && !text.includes("beef");
+    return true;
+  };
+
+  const visibleItems = section.items.filter((item) => {
+    const q = query.trim().toLowerCase();
+    const matchesQuery = !q || [item.name, item.notes, item.blurb].some((s) => s.toLowerCase().includes(q));
+    return matchesQuery && matchesDiet(item);
+  });
 
   useEffect(() => {
     if (selected) {
@@ -303,7 +318,7 @@ function MenuPage() {
         eyebrow="The Menu"
         title={<>Made slowly,<br />served generously.</>}
         description="A short menu, written by the season. Ask us about today's catch, today's bread, today's mood."
-        image={dining}
+        image={PAGE_HERO.menu}
         crumb="Menu"
       />
 
@@ -338,6 +353,30 @@ function MenuPage() {
               );
             })}
           </div>
+
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center max-w-2xl mx-auto">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search dishes..."
+              className="flex-1 bg-white/60 border border-[var(--border)] px-4 py-3 text-[15px] outline-none focus:border-[var(--gold)] font-light"
+            />
+            <div className="flex flex-wrap justify-center gap-2">
+              {(["all", "veg", "vegan", "gf"] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => setDiet(d)}
+                  className={`px-4 py-2 text-[10px] uppercase tracking-[0.2em] border transition-colors ${
+                    diet === d ? "bg-[var(--cocoa)] text-[var(--cream)] border-[var(--cocoa)]" : "border-[var(--border)] text-[var(--ink-muted)] hover:border-[var(--gold)]"
+                  }`}
+                >
+                  {d === "all" ? "All" : d === "gf" ? "Gluten Free" : d}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -346,7 +385,7 @@ function MenuPage() {
         <div className="mx-auto max-w-[920px] px-6 lg:px-10">
           <AnimatePresence mode="wait">
             <motion.div
-              key={section.id}
+              key={section.id + query + diet}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
@@ -361,7 +400,7 @@ function MenuPage() {
                 className="relative mt-12"
               >
                 <ul className="divide-y divide-[var(--border)]/70">
-                  {section.items.map((item, i) => {
+                  {visibleItems.map((item, i) => {
                     const isHover = hovered?.name === item.name;
                     return (
                       <motion.li

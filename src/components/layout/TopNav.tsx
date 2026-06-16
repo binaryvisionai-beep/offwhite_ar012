@@ -26,10 +26,10 @@ export function TopNav() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 1.2, duration: 0.9 }}
-      className={`fixed top-0 right-0 z-40 hidden lg:block transition-all duration-700 ${
+      className={`fixed top-0 right-0 z-40 hidden lg:block transition-all duration-700 left-0 pl-[var(--sidebar-width)] ${
         solid
-          ? "left-[var(--sidebar-width)] bg-[var(--ivory)]/90 backdrop-blur-xl border-b border-[var(--border)]/40 shadow-[0_8px_40px_-20px_rgba(43,33,24,0.15)]"
-          : "left-[var(--sidebar-width)] bg-transparent"
+          ? "bg-[var(--ivory)]/90 backdrop-blur-xl border-b border-[var(--border)]/40 shadow-[0_8px_40px_-20px_rgba(43,33,24,0.15)]"
+          : "bg-transparent"
       }`}
     >
       <div className="flex items-center justify-between px-8 xl:px-12 py-4">
@@ -42,13 +42,9 @@ export function TopNav() {
                 to={item.to}
                 data-cursor="hover"
                 className={`relative text-[13px] tracking-[0.06em] font-light transition-colors duration-500 lux-nav-link ${
-                  solid
-                    ? active
-                      ? "text-[var(--cocoa)]"
-                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                    : active
-                      ? "text-white"
-                      : "text-white/75 hover:text-white"
+                  active
+                    ? "text-[var(--cocoa)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 {item.label}
@@ -57,7 +53,7 @@ export function TopNav() {
             );
           })}
         </nav>
-        <LuxButton to="/reservations" variant={solid ? "gold" : "ghost-light"} className="!py-3 !px-6">
+        <LuxButton to="/reservations" variant={solid ? "gold" : "outline"} className="!py-3 !px-6">
           Reserve a Table
         </LuxButton>
       </div>

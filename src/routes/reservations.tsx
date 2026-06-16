@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { ReservationForm } from "@/components/ReservationForm";
-import { IMG } from "@/lib/images";
+import { PAGE_HERO } from "@/lib/images";
 import { SITE } from "@/lib/site-data";
 import { Phone } from "lucide-react";
 
@@ -23,7 +23,7 @@ function ReservationsPage() {
         eyebrow="Reservations"
         title={<>Book Your<br />Experience</>}
         description="Select Level 4 fine dining or Level 5 events. We'll confirm via WhatsApp."
-        image={IMG.dining}
+        image={PAGE_HERO.reservations}
         crumb="Reservations"
       />
 

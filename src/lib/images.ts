@@ -1,46 +1,143 @@
-/** Curated high-res imagery — replace with owned photography when available */
+import heroMain from "@/assets2/offwhite_hero.JPG";
+import heroSec from "@/assets2/OffWhite_HeroSec_Img.png";
+import heroView from "@/assets2/offwhiteview.JPG";
+import heroView9 from "@/assets2/offwhiteview9.JPG";
+import heroView2 from "@/assets2/offwhiteview2.JPG";
+import arch from "@/assets2/offwhitearch.JPG";
+import interior1 from "@/assets2/offwhiteview13.JPG";
+import interior2 from "@/assets2/offwhiteview15.JPG";
+import interior3 from "@/assets2/offwhiteview11.JPG";
+import cornerView from "@/assets2/offwhitecornerviews.JPG";
+import dining from "@/assets2/dining_img.JPG";
+import dining2 from "@/assets2/offwhite_dining3.JPG";
+import dining3 from "@/assets2/offwhitedining.JPG";
+import dining4 from "@/assets2/dining3.JPG";
+import bar from "@/assets2/offwhite_drinks.JPG";
+import drinks from "@/assets2/drinks7.JPG";
+import drinks2 from "@/assets2/drinks32.JPG";
+import events from "@/assets2/offwhite_customers.JPG";
+import food1 from "@/assets2/food1.JPG";
+import food2 from "@/assets2/food2.JPG";
+import food3 from "@/assets2/food3.JPG";
+import food4 from "@/assets2/food4.JPG";
+import food5 from "@/assets2/food5.JPG";
+import food7 from "@/assets2/food7.JPG";
+import food9 from "@/assets2/food9.JPG";
+import food10 from "@/assets2/food10.JPG";
+import food11 from "@/assets2/food11.JPG";
+import food12 from "@/assets2/food12.JPG";
+import food44 from "@/assets2/food44.JPG";
+import gourmet from "@/assets2/offwhite_food2.JPG";
+import foods from "@/assets2/offwhite_foods.JPG";
+import dessert from "@/assets2/desserts.JPG";
+import dessert2 from "@/assets2/desserts2.JPG";
+import dessert5 from "@/assets2/desserts5.JPG";
+import view3 from "@/assets2/offwhiteview3.JPG";
+import view4 from "@/assets2/offwhiteview4.JPG";
+import view6 from "@/assets2/offwhiteview6.JPG";
+import view7 from "@/assets2/offwhiteview7.JPG";
+import view8 from "@/assets2/offwhiteview8.JPG";
+import view12 from "@/assets2/offwhiteview12.JPG";
+import view14 from "@/assets2/offwhiteview14.JPG";
+import view33 from "@/assets2/offwhiteview33.JPG";
+import view43 from "@/assets2/offwhiteview43.JPG";
+import founder from "@/assets2/owners.JPG";
+import founder2 from "@/assets2/owner2.JPG";
+import chef from "@/assets2/IAM.JPG";
+import emblem from "@/assets2/Level4_level5_emblem_connector_circle_homepage.png";
+import sidebarFrame from "@/assets2/sidebar.png";
+import buttonFilled from "@/assets2/button.png";
+import buttonOutline from "@/assets2/buttonborder.png";
+import goldTexture from "@/assets2/goldaestheic_texturedimage.png";
+import offWhiteView from "@/assets2/OffWhite_View.png";
+
+export const UI = {
+  sidebar: sidebarFrame,
+  buttonFilled,
+  buttonOutline,
+  goldTexture,
+  emblem,
+} as const;
+
+/** Site photography — `assets2` */
 export const IMG = {
-  hero: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=85&auto=format&fit=crop",
-  heroAlt: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=85&auto=format&fit=crop",
-  story: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=85&auto=format&fit=crop",
-  interior: "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&q=85&auto=format&fit=crop",
-  arch: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&q=85&auto=format&fit=crop",
-  bar: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1200&q=85&auto=format&fit=crop",
-  level4: "https://images.unsplash.com/photo-1578474846511-04fa1337854a?w=1200&q=85&auto=format&fit=crop",
-  level5: "https://images.unsplash.com/photo-1519167758481-83f550bb49b8?w=1200&q=85&auto=format&fit=crop",
-  atmosphere: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=85&auto=format&fit=crop",
-  dish1: "https://images.unsplash.com/photo-1608897012199-2540884688e5?w=800&q=85&auto=format&fit=crop",
-  dish2: "https://images.unsplash.com/photo-1529042410759-befb1204b916?w=800&q=85&auto=format&fit=crop",
-  dish3: "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=85&auto=format&fit=crop",
-  dish4: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800&q=85&auto=format&fit=crop",
-  dining: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=85&auto=format&fit=crop",
-  mural: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=85&auto=format&fit=crop",
-  niche: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=85&auto=format&fit=crop",
-  sidebarDeco: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=85&auto=format&fit=crop",
+  hero: heroMain,
+  heroAlt: heroView,
+  story: arch,
+  interior: interior1,
+  arch,
+  bar,
+  level4: foods,
+  level5: view4,
+  atmosphere: interior2,
+  dish1: food44,
+  dish2: food7,
+  dish3: gourmet,
+  dish4: drinks2,
+  dining: dining,
+  mural: cornerView,
+  niche: interior3,
+  neonArchway: view3,
+  paneerAlt: food9,
+  founder,
+  founder2,
+  chef: founder2,
+  offWhiteView,
+} as const;
+
+export const HERO_SLIDES = [heroSec, offWhiteView] as const;
+
+export const PAGE_HERO = {
+  about: offWhiteView,
+  menu: heroSec,
+  level4: offWhiteView,
+  level5: heroSec,
+  reservations: heroSec,
+  gallery: foods,
 } as const;
 
 export const GALLERY = [
-  { src: IMG.hero, cat: "Interiors", label: "Main dining hall" },
-  { src: IMG.dish1, cat: "Food", label: "Truffle burrata" },
-  { src: IMG.level4, cat: "Level 4", label: "Fine dining room" },
-  { src: IMG.dish2, cat: "Food", label: "Grilled octopus" },
-  { src: IMG.bar, cat: "Level 4", label: "Craft cocktail bar" },
-  { src: IMG.level5, cat: "Level 5", label: "Events venue" },
-  { src: IMG.dish3, cat: "Food", label: "Lamb rack" },
-  { src: IMG.atmosphere, cat: "Interiors", label: "Evening ambience" },
-  { src: IMG.dish4, cat: "Food", label: "Chocolate dome" },
-  { src: IMG.story, cat: "Interiors", label: "Table setting" },
-  { src: IMG.interior, cat: "Level 5", label: "Private celebration" },
-  { src: IMG.dining, cat: "Interiors", label: "Sunlit dining" },
+  { src: heroMain, cat: "Interiors", label: "Main dining hall" },
+  { src: heroView, cat: "Interiors", label: "Woven lantern dining room" },
+  { src: arch, cat: "Interiors", label: "Arched alcove wall" },
+  { src: cornerView, cat: "Interiors", label: "Mural arch seating" },
+  { src: view3, cat: "Interiors", label: "The Off White archway" },
+  { src: dining2, cat: "Level 4", label: "Fine dining & bar" },
+  { src: interior2, cat: "Interiors", label: "Palm-lit atmosphere" },
+  { src: events, cat: "Level 5", label: "Events & celebrations" },
+  { src: food44, cat: "Food", label: "Gourmet plated course" },
+  { src: food7, cat: "Food", label: "Paneer tikka appetizer" },
+  { src: gourmet, cat: "Food", label: "Fine dining with wine" },
+  { src: drinks2, cat: "Drinks", label: "Signature cocktail" },
+  { src: food9, cat: "Food", label: "Tandoori starter" },
+  { src: food1, cat: "Food", label: "Chef's selection" },
+  { src: food11, cat: "Food", label: "Seasonal plate" },
+  { src: drinks, cat: "Drinks", label: "Craft cocktails" },
+  { src: dessert, cat: "Food", label: "Dessert course" },
+  { src: view4, cat: "Interiors", label: "Evening ambience" },
+  { src: view6, cat: "Interiors", label: "Sunlit corners" },
+  { src: view7, cat: "Level 4", label: "Bar lounge" },
+  { src: view8, cat: "Events", label: "Celebration evening" },
+  { src: view12, cat: "Interiors", label: "Artisan details" },
+  { src: view14, cat: "Level 5", label: "Events venue" },
+  { src: founder, cat: "Team", label: "Founder" },
+  { src: chef, cat: "Team", label: "Executive chef" },
+  { src: food5, cat: "Food", label: "Global flavours" },
+  { src: food12, cat: "Food", label: "Signature starter" },
+  { src: dessert5, cat: "Food", label: "Pastry selection" },
 ] as const;
 
 export const INSTAGRAM = [
-  IMG.dish1,
-  IMG.interior,
-  IMG.level5,
-  IMG.dish2,
-  IMG.bar,
-  IMG.dish3,
-  IMG.atmosphere,
-  IMG.dish4,
+  food44,
+  arch,
+  drinks2,
+  interior1,
+  food7,
+  bar,
+  gourmet,
+  view3,
+  events,
+  food11,
+  view14,
+  dessert2,
 ] as const;

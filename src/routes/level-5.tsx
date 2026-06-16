@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { IMG } from "@/lib/images";
+import { IMG, PAGE_HERO } from "@/lib/images";
 import { SITE, LEVEL5_CAPACITY } from "@/lib/site-data";
 import { Users, ArrowUpDown, Wine, Mic, Loader2, Check } from "lucide-react";
 
@@ -34,6 +34,12 @@ const amenities = [
   { icon: Mic, title: "AV Ready", sub: "Sound & Projection" },
 ];
 
+const packages = [
+  { name: "Intimate Celebration", guests: "Up to 20", includes: "Custom menu · Welcome drinks · Dedicated host · 4-hour venue" },
+  { name: "Grand Soirée", guests: "Up to 35", includes: "Full buffet or plated service · Bar package · Decor coordination · AV setup" },
+  { name: "Corporate Experience", guests: "Up to 50", includes: "Presentation-ready AV · Coffee breaks · Custom branding · Full bar service" },
+];
+
 function Level5Page() {
   return (
     <>
@@ -41,7 +47,7 @@ function Level5Page() {
         eyebrow="Level 5"
         title={<>Events &amp;<br />Parties</>}
         description={`A double-ceiling venue for up to ${LEVEL5_CAPACITY} guests — transformable for galas, celebrations, and unforgettable private events.`}
-        image={IMG.level5}
+        image={PAGE_HERO.level5}
         crumb="Level 5"
       />
 
@@ -63,6 +69,27 @@ function Level5Page() {
                   <a.icon size={24} className="mx-auto text-[var(--gold)]" strokeWidth={1.2} />
                   <h3 className="mt-4 text-lg text-[var(--ink)]">{a.title}</h3>
                   <p className="mt-1 text-[13px] text-[var(--ink-muted)] font-light">{a.sub}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-gold-texture py-24 lg:py-32">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+          <Reveal className="text-center max-w-2xl mx-auto">
+            <p className="label-eyebrow">Packages</p>
+            <h2 className="mt-4 heading-section text-[clamp(1.8rem,3vw,2.6rem)]">Curated Event Packages</h2>
+            <p className="mt-5 text-[var(--ink-muted)] font-light leading-[1.9]">Every package is fully customisable — menus, decor, and bar service tailored to your occasion.</p>
+          </Reveal>
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {packages.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.08}>
+                <div className="h-full p-8 bg-[var(--cream)] border border-[var(--border)]/60 gold-glow-hover">
+                  <h3 className="text-xl text-[var(--ink)]">{p.name}</h3>
+                  <p className="mt-2 text-[13px] uppercase tracking-[0.18em] text-[var(--gold)]">{p.guests} guests</p>
+                  <p className="mt-5 text-[var(--ink-muted)] font-light leading-[1.85]">{p.includes}</p>
                 </div>
               </Reveal>
             ))}
@@ -115,7 +142,7 @@ function Level5Page() {
 
 function EventInquiryForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [data, setData] = useState({ name: "", phone: "", date: "", guests: "", type: "", message: "" });
+  const [data, setData] = useState({ name: "", phone: "", email: "", date: "", guests: "", budget: "", type: "", message: "" });
 
   const set = (k: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setData((d) => ({ ...d, [k]: e.target.value }));
@@ -128,7 +155,7 @@ function EventInquiryForm() {
     }
     setStatus("loading");
     const msg = encodeURIComponent(
-      `Level 5 Event Inquiry\n\nName: ${data.name}\nPhone: ${data.phone}\nDate: ${data.date}\nGuests: ${data.guests}\nEvent Type: ${data.type || "Not specified"}\nMessage: ${data.message || "None"}`,
+      `Level 5 Event Inquiry\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email || "Not provided"}\nDate: ${data.date}\nGuests: ${data.guests}\nBudget: ${data.budget || "Not specified"}\nEvent Type: ${data.type || "Not specified"}\nMessage: ${data.message || "None"}`,
     );
     setTimeout(() => {
       window.open(`https://wa.me/${SITE.whatsapp}?text=${msg}`, "_blank");
@@ -153,10 +180,12 @@ function EventInquiryForm() {
       <h3 className="heading-section text-2xl mb-2">Event Inquiry</h3>
       <input className={inputCls} placeholder="Your Name" value={data.name} onChange={set("name")} />
       <input className={inputCls} placeholder="Phone Number" value={data.phone} onChange={set("phone")} />
+      <input className={inputCls} type="email" placeholder="Email (optional)" value={data.email} onChange={set("email")} />
       <div className="grid grid-cols-2 gap-4">
         <input type="date" className={inputCls} value={data.date} onChange={set("date")} />
         <input type="number" min={1} max={50} className={inputCls} placeholder="Guests" value={data.guests} onChange={set("guests")} />
       </div>
+      <input className={inputCls} placeholder="Estimated Budget (optional)" value={data.budget} onChange={set("budget")} />
       <select className={inputCls} value={data.type} onChange={set("type")}>
         <option value="">Event Type</option>
         {eventTypes.map((t) => <option key={t} value={t}>{t}</option>)}

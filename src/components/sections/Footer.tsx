@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/Logo";
 import { TornDivider } from "@/components/luxury/TornDivider";
-import { Instagram, Facebook, Phone, Mail, MapPin } from "lucide-react";
+import { Instagram, Facebook, Phone, Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 import { SITE, NAV } from "@/lib/site-data";
 
 const FOOTER_LINKS = NAV.filter((n) => n.to !== "/");
@@ -10,8 +10,8 @@ export function Footer() {
   return (
     <footer className="relative bg-[var(--footer-bg)] text-[var(--cream)] pt-20 pb-6 safe-pb safe-pl safe-pr">
       <TornDivider color="var(--footer-bg)" flip className="absolute -top-5 left-0" />
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-8">
+        <div className="sm:col-span-2 lg:col-span-2">
           <Logo light size="md" />
           <p className="mt-5 text-[15px] text-[var(--cream)]/70 leading-relaxed font-light">
             Global Flavours. Timeless Experiences.<br />
@@ -24,13 +24,16 @@ export function Footer() {
             <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-[var(--cream)]/70 hover:text-[var(--gold-light)] transition-colors">
               <Facebook size={18} />
             </a>
+            <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-[var(--cream)]/70 hover:text-[var(--gold-light)] transition-colors">
+              <MessageCircle size={18} />
+            </a>
           </div>
         </div>
 
         <div>
           <h4 className="text-[11px] uppercase tracking-[0.24em] font-medium text-[var(--gold-light)]">Quick Links</h4>
           <ul className="mt-5 space-y-3 text-[15px] text-[var(--cream)]/70 font-light">
-            {FOOTER_LINKS.slice(0, 5).map((l) => (
+            {FOOTER_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="hover:text-[var(--gold-light)] transition-colors">{l.label}</Link>
               </li>
@@ -39,18 +42,22 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-[11px] uppercase tracking-[0.24em] font-medium text-[var(--gold-light)]">Experiences</h4>
+          <h4 className="text-[11px] uppercase tracking-[0.24em] font-medium text-[var(--gold-light)]">Opening Hours</h4>
           <ul className="mt-5 space-y-3 text-[15px] text-[var(--cream)]/70 font-light">
-            <li><Link to="/level-4" className="hover:text-[var(--gold-light)] transition-colors">Level 4 — Fine Dining</Link></li>
-            <li><Link to="/level-5" className="hover:text-[var(--gold-light)] transition-colors">Level 5 — Events</Link></li>
-            <li><Link to="/reservations" className="hover:text-[var(--gold-light)] transition-colors">Reservations</Link></li>
-            <li><Link to="/gallery" className="hover:text-[var(--gold-light)] transition-colors">Gallery</Link></li>
-            <li><Link to="/journal" className="hover:text-[var(--gold-light)] transition-colors">Journal</Link></li>
+            <li className="flex items-start gap-2">
+              <Clock size={14} className="mt-1 shrink-0" />
+              <span>Mon–Thu: {SITE.hours.weekday}</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Clock size={14} className="mt-1 shrink-0" />
+              <span>Fri–Sun: {SITE.hours.weekend}</span>
+            </li>
+            <li className="text-[13px] text-[var(--cream)]/55">{SITE.hours.kitchen}</li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-[11px] uppercase tracking-[0.24em] font-medium text-[var(--gold-light)]">Contact Us</h4>
+          <h4 className="text-[11px] uppercase tracking-[0.24em] font-medium text-[var(--gold-light)]">Contact</h4>
           <ul className="mt-5 space-y-3 text-[15px] text-[var(--cream)]/70 font-light">
             <li className="flex items-start gap-2">
               <Phone size={14} className="mt-1 shrink-0" />
@@ -62,7 +69,7 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <MapPin size={14} className="mt-1 shrink-0" />
-              <span>{SITE.address.city}</span>
+              <span>{SITE.address.full}</span>
             </li>
           </ul>
         </div>
@@ -83,8 +90,8 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px] px-6 lg:px-10 mt-12 pt-6 border-t border-[var(--cream)]/10 flex flex-col md:flex-row items-center justify-between gap-3 text-[13px] text-[var(--cream)]/50 font-light">
         <p>© {new Date().getFullYear()} The Off White Bar &amp; Grill. All rights reserved.</p>
         <div className="flex gap-5">
-          <a href="#" className="hover:text-[var(--gold-light)] transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-[var(--gold-light)] transition-colors">Terms &amp; Conditions</a>
+          <Link to="/privacy" className="hover:text-[var(--gold-light)] transition-colors">Privacy Policy</Link>
+          <Link to="/terms" className="hover:text-[var(--gold-light)] transition-colors">Terms &amp; Conditions</Link>
         </div>
       </div>
     </footer>

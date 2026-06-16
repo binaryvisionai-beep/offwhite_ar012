@@ -11,11 +11,11 @@ import {
 import appCss from "../styles.css?url";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { TopNav } from "@/components/layout/TopNav";
 import { Footer } from "@/components/sections/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { LuxuryCursor } from "@/components/luxury/LuxuryCursor";
+import { BackToTop } from "@/components/BackToTop";
 import { PageEntrance } from "@/components/luxury/PageEntrance";
+import { SidebarProvider } from "@/hooks/use-sidebar";
 import { SITE } from "@/lib/site-data";
 
 function NotFoundComponent() {
@@ -123,16 +123,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PageEntrance />
-      <LuxuryCursor />
-      <Sidebar />
-      <TopNav />
-      <div className="main-content min-h-screen bg-[var(--beige)] pt-14 lg:pt-0">
-        <SmoothScroll />
-        <Outlet />
-        <Footer />
-      </div>
-      <WhatsAppFloat />
+      <SidebarProvider>
+        <PageEntrance />
+        <Sidebar />
+        <div className="main-content min-h-screen bg-[var(--beige)]">
+          <SmoothScroll />
+          <Outlet />
+          <Footer />
+        </div>
+        <WhatsAppFloat />
+        <BackToTop />
+      </SidebarProvider>
     </QueryClientProvider>
   );
 }

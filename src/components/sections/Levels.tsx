@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "../Reveal";
 import { ScriptLabel } from "@/components/luxury/ScriptLabel";
-import { IMG } from "@/lib/images";
+import { IMG, UI } from "@/lib/images";
 
 const levels = [
   {
@@ -10,7 +10,6 @@ const levels = [
     desc: "Refined global cuisine, crafted cocktails, and intimate ambience with breathtaking views.",
     img: IMG.level4,
     to: "/level-4" as const,
-    tone: "warm",
   },
   {
     title: "Level 5",
@@ -18,17 +17,13 @@ const levels = [
     desc: "Double-ceiling venue for up to 50 guests — birthdays, corporate events, themed nights & more.",
     img: IMG.level5,
     to: "/level-5" as const,
-    tone: "cool",
   },
 ];
 
-function PalmEmblem() {
+function LevelEmblem() {
   return (
-    <div className="level-emblem" aria-hidden>
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className="text-[var(--cream)]">
-        <path d="M20 34V18M20 18C20 18 12 14 8 8M20 18C20 18 28 14 32 8M20 22C20 22 14 20 10 14M20 22C20 22 26 20 30 14" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-        <circle cx="20" cy="34" r="2" fill="currentColor" />
-      </svg>
+    <div className="level-emblem level-emblem-img" aria-hidden>
+      <img src={UI.emblem} alt="" className="level-emblem-img-inner h-full w-full object-contain" />
     </div>
   );
 }
@@ -45,13 +40,12 @@ export function Levels() {
         </Reveal>
 
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-0">
-          <PalmEmblem />
+          <LevelEmblem />
 
           {levels.map((level, i) => (
             <Reveal key={level.title} delay={i * 0.12} variant={i === 0 ? "slide-left" : "slide-right"}>
               <Link
                 to={level.to}
-                data-cursor="hover"
                 className={`group lux-card block relative overflow-hidden aspect-[4/5] md:aspect-[3/4] ${
                   i === 0 ? "md:rounded-r-none" : "md:rounded-l-none"
                 }`}
@@ -62,21 +56,14 @@ export function Levels() {
                   className="absolute inset-0 h-full w-full object-cover lux-card-img"
                   loading="lazy"
                 />
-                <div
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    level.tone === "warm"
-                      ? "bg-gradient-to-t from-black/85 via-amber-950/30 to-transparent group-hover:from-black/90"
-                      : "bg-gradient-to-t from-indigo-950/80 via-purple-900/25 to-transparent group-hover:from-indigo-950/90"
-                  }`}
-                />
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[radial-gradient(ellipse_at_center,rgba(212,184,150,0.15)_0%,transparent_70%)]" />
+                <div className="absolute inset-x-0 bottom-0 h-[48%] image-caption-scrim pointer-events-none" />
 
                 <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-12 text-white transform transition-transform duration-700 group-hover:translate-y-[-4px]">
-                  <p className="text-[11px] uppercase tracking-[0.32em] text-[var(--champagne)] font-light">{level.title}</p>
-                  <h3 className="mt-3 heading-section text-[clamp(1.9rem,3vw,2.6rem)] text-white">{level.subtitle}</h3>
-                  <p className="mt-4 text-[15px] font-light text-white/75 max-w-sm leading-[1.9]">{level.desc}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0">
-                    Explore <span className="h-px w-8 bg-white/60" />
+                  <p className="text-[11px] uppercase tracking-[0.32em] text-[var(--champagne)] font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">{level.title}</p>
+                  <h3 className="mt-3 heading-section text-[clamp(1.9rem,3vw,2.6rem)] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">{level.subtitle}</h3>
+                  <p className="mt-4 text-[15px] font-light text-white/90 max-w-sm leading-[1.9] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">{level.desc}</p>
+                  <span className="mt-8 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] opacity-80 group-hover:opacity-100 transition-all duration-500">
+                    View Details <span className="h-px w-8 bg-white/60" />
                   </span>
                 </div>
               </Link>

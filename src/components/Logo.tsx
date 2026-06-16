@@ -8,9 +8,9 @@ type LogoProps = {
 };
 
 const sizes = {
-  sm: "h-14",
-  md: "h-20",
-  lg: "h-28",
+  sm: "h-16 sm:h-[4.5rem]",
+  md: "h-20 sm:h-24",
+  lg: "h-[4.5rem] sm:h-24 md:h-28 lg:h-32",
 };
 
 export function Logo({ light = false, className = "", size = "md" }: LogoProps) {

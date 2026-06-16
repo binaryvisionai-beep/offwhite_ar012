@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { IMG } from "@/lib/images";
+import { IMG, PAGE_HERO } from "@/lib/images";
 
 export const Route = createFileRoute("/level-4")({
   head: () => ({
@@ -33,7 +33,7 @@ function Level4Page() {
         eyebrow="Level 4"
         title={<>Fine Dining<br />&amp; Bar</>}
         description="A refined sanctuary of global flavours, crafted cocktails, and timeless elegance in the heart of South Goa."
-        image={IMG.level4}
+        image={PAGE_HERO.level4}
         crumb="Level 4"
       />
 
@@ -60,6 +60,19 @@ function Level4Page() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-gold-texture py-16 lg:py-20">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+          <Reveal className="text-center max-w-2xl mx-auto">
+            <p className="label-eyebrow">Dress Code</p>
+            <h2 className="mt-4 heading-section text-[clamp(1.8rem,3vw,2.4rem)]">Smart Casual</h2>
+            <p className="mt-5 text-[var(--ink-muted)] font-light leading-[1.9] text-[17px]">
+              We invite guests to dress with intention — tailored separates, elegant dresses, and polished footwear.
+              No beachwear, flip-flops, or athletic wear after 6 PM.
+            </p>
+          </Reveal>
         </div>
       </section>
 

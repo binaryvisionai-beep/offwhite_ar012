@@ -146,7 +146,7 @@ function ContactPage() {
 
 function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [data, setData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [data, setData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
 
   const set = (k: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setData((d) => ({ ...d, [k]: e.target.value }));
@@ -158,8 +158,8 @@ function ContactForm() {
       return;
     }
     setStatus("loading");
-    const subject = encodeURIComponent(`Contact from ${data.name}`);
-    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\n\n${data.message}`);
+    const subject = encodeURIComponent(data.subject || `Contact from ${data.name}`);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nSubject: ${data.subject || "General enquiry"}\n\n${data.message}`);
     setTimeout(() => {
       window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
       setStatus("success");
@@ -182,6 +182,7 @@ function ContactForm() {
       <input className={inputCls} placeholder="Your Name" value={data.name} onChange={set("name")} />
       <input className={inputCls} type="email" placeholder="Email" value={data.email} onChange={set("email")} />
       <input className={inputCls} placeholder="Phone (optional)" value={data.phone} onChange={set("phone")} />
+      <input className={inputCls} placeholder="Subject" value={data.subject} onChange={set("subject")} />
       <textarea className={inputCls + " min-h-[120px] resize-none"} placeholder="Your message" value={data.message} onChange={set("message")} />
       {status === "error" && <p className="text-sm text-[var(--cocoa-dark)]">Please fill in required fields.</p>}
       <button type="submit" disabled={status === "loading"} className="btn-gold w-full py-4">

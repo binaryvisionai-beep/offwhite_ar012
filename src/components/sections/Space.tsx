@@ -28,9 +28,9 @@ export function Space() {
               <div className="group relative overflow-hidden rounded-md aspect-[4/5] cursor-pointer">
                 <img src={s.img} alt={s.label} width={1024} height={896} loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.08]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-opacity duration-500 group-hover:from-black/85" />
+                <div className="absolute inset-x-0 bottom-0 h-[42%] image-caption-scrim pointer-events-none transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <h3 className="text-xl lg:text-2xl">{s.label}</h3>
+                  <h3 className="text-xl lg:text-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">{s.label}</h3>
                 </div>
               </div>
             </Reveal>

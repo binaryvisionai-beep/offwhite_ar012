@@ -27,10 +27,10 @@ export function Testimonials() {
             </p>
 
             <div className="mt-10 flex items-center gap-4">
-              <button onClick={prev} aria-label="Previous review" data-cursor="hover" className="lux-btn lux-btn-outline !p-3">
+              <button onClick={prev} aria-label="Previous review" className="lux-btn lux-btn-outline lux-btn-icon">
                 <ChevronLeft size={18} />
               </button>
-              <button onClick={next} aria-label="Next review" data-cursor="hover" className="lux-btn lux-btn-outline !p-3">
+              <button onClick={next} aria-label="Next review" className="lux-btn lux-btn-outline lux-btn-icon">
                 <ChevronRight size={18} />
               </button>
               <div className="flex gap-2 ml-2">
