@@ -1,40 +1,93 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "../Reveal";
-import { Eyebrow } from "../Eyebrow";
-import { Star, Quote } from "lucide-react";
-import niche from "@/assets/niche.jpg";
-
-const reviews = [
-  { quote: "A hidden gem! The ambiance, the food, everything was absolutely perfect. Will come back again and again.", name: "Priya M." },
-  { quote: "The attention to detail is unmatched. The space, the service, the flavours — simply outstanding.", name: "Arjun R." },
-  { quote: "Felt like a vacation in the Mediterranean. The mural seating is our new favourite spot in the city!", name: "Neha D." },
-];
+import { ScriptLabel } from "@/components/luxury/ScriptLabel";
+import { TESTIMONIALS } from "@/lib/site-data";
+import { EASE_LUXURY } from "@/lib/motion";
 
 export function Testimonials() {
-  return (
-    <section className="bg-[var(--cream)] py-24 lg:py-28">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        <Reveal className="text-center">
-          <Eyebrow>What Our Guests Say</Eyebrow>
-        </Reveal>
+  const [active, setActive] = useState(0);
+  const t = TESTIMONIALS[active];
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-stretch">
-          {reviews.map((r, i) => (
-            <Reveal key={r.name} delay={i * 0.1}>
-              <div className="h-full bg-[var(--cream-warm)] p-8 lg:p-9 rounded-sm text-center transition-transform hover:-translate-y-1 duration-500">
-                <Quote className="mx-auto text-[var(--gold)]" size={24} />
-                <p className="mt-5 italic text-[var(--ink-muted)] leading-[1.85] text-[15px]">{r.quote}</p>
-                <p className="mt-6 text-sm text-[var(--ink)]">— {r.name}</p>
-                <div className="mt-3 flex items-center justify-center gap-1 text-[var(--gold)]">
-                  {Array.from({ length: 5 }).map((_, k) => <Star key={k} size={14} fill="currentColor" strokeWidth={0} />)}
-                </div>
+  const prev = () => setActive((i) => (i === 0 ? TESTIMONIALS.length - 1 : i - 1));
+  const next = () => setActive((i) => (i === TESTIMONIALS.length - 1 ? 0 : i + 1));
+
+  return (
+    <section id="testimonials" className="bg-[var(--cream)] section-pad relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(184,138,82,0.06)_0%,transparent_50%)] pointer-events-none" />
+
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <Reveal variant="slide-left">
+            <ScriptLabel>Loved by Many</ScriptLabel>
+            <h2 className="mt-5 heading-section text-[clamp(2rem,3.8vw,3.4rem)]">What Our Guests Say</h2>
+            <p className="mt-6 text-[var(--ink-muted)] font-light text-[17px] leading-[1.9] max-w-md">
+              Stories from those who have experienced the warmth, flavour, and artistry of The Off White.
+            </p>
+
+            <div className="mt-10 flex items-center gap-4">
+              <button onClick={prev} aria-label="Previous review" data-cursor="hover" className="lux-btn lux-btn-outline !p-3">
+                <ChevronLeft size={18} />
+              </button>
+              <button onClick={next} aria-label="Next review" data-cursor="hover" className="lux-btn lux-btn-outline !p-3">
+                <ChevronRight size={18} />
+              </button>
+              <div className="flex gap-2 ml-2">
+                {TESTIMONIALS.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActive(i)}
+                    aria-label={`Review ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-500 ${
+                      i === active ? "w-8 bg-[var(--gold)]" : "w-1.5 bg-[var(--border)]"
+                    }`}
+                  />
+                ))}
               </div>
-            </Reveal>
-          ))}
-          <Reveal delay={0.3} className="hidden lg:block">
-            <div className="h-full w-44 overflow-hidden arch-top">
-              <img src={niche} alt="Decorative niche" className="h-full w-full object-cover" width={768} height={1024} loading="lazy" />
             </div>
           </Reveal>
+
+          <Reveal variant="scale" delay={0.1}>
+            <div className="relative lux-card bg-[var(--cream-warm)] p-10 lg:p-14 border border-[var(--border)]/40 gold-glow min-h-[320px] flex flex-col justify-center">
+              <Quote className="text-[var(--gold)]" size={28} strokeWidth={1} />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={t.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.6, ease: EASE_LUXURY }}
+                >
+                  <p className="mt-6 italic text-[var(--ink-muted)] leading-[2] text-[18px] font-light">{t.quote}</p>
+                  <p className="mt-8 text-[16px] text-[var(--ink)] font-normal">— {t.name}</p>
+                  <div className="mt-4 flex items-center gap-1 text-[var(--gold)]">
+                    {Array.from({ length: t.rating }).map((_, k) => (
+                      <Star key={k} size={14} fill="currentColor" strokeWidth={0} />
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="mt-12 hidden lg:grid grid-cols-3 gap-6">
+          {TESTIMONIALS.map((r, i) => (
+            <button
+              key={r.name}
+              onClick={() => setActive(i)}
+              data-cursor="hover"
+              className={`text-left p-6 border transition-all duration-500 ${
+                i === active
+                  ? "border-[var(--gold)]/50 bg-[var(--cream-warm)] gold-glow"
+                  : "border-[var(--border)]/40 bg-transparent hover:border-[var(--gold)]/30"
+              }`}
+            >
+              <p className="text-[14px] italic text-[var(--ink-muted)] font-light line-clamp-3">{r.quote}</p>
+              <p className="mt-4 text-[13px] text-[var(--ink)]">— {r.name}</p>
+            </button>
+          ))}
         </div>
       </div>
     </section>

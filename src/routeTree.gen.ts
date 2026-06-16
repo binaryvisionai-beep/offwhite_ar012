@@ -10,10 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TheSpaceRouteImport } from './routes/the-space'
+import { Route as ReservationsRouteImport } from './routes/reservations'
 import { Route as Menu2RouteImport } from './routes/menu-2'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as Level5EventsRouteImport } from './routes/level-5-events'
+import { Route as Level5RouteImport } from './routes/level-5'
 import { Route as Level4DiningRouteImport } from './routes/level-4-dining'
+import { Route as Level4RouteImport } from './routes/level-4'
+import { Route as JournalRouteImport } from './routes/journal'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -23,6 +27,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TheSpaceRoute = TheSpaceRouteImport.update({
   id: '/the-space',
   path: '/the-space',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservationsRoute = ReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Menu2Route = Menu2RouteImport.update({
@@ -40,9 +49,24 @@ const Level5EventsRoute = Level5EventsRouteImport.update({
   path: '/level-5-events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Level5Route = Level5RouteImport.update({
+  id: '/level-5',
+  path: '/level-5',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Level4DiningRoute = Level4DiningRouteImport.update({
   id: '/level-4-dining',
   path: '/level-4-dining',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Level4Route = Level4RouteImport.update({
+  id: '/level-4',
+  path: '/level-4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -77,10 +101,14 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
+  '/journal': typeof JournalRoute
+  '/level-4': typeof Level4Route
   '/level-4-dining': typeof Level4DiningRoute
+  '/level-5': typeof Level5Route
   '/level-5-events': typeof Level5EventsRoute
   '/menu': typeof MenuRoute
   '/menu-2': typeof Menu2Route
+  '/reservations': typeof ReservationsRoute
   '/the-space': typeof TheSpaceRoute
 }
 export interface FileRoutesByTo {
@@ -89,10 +117,14 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
+  '/journal': typeof JournalRoute
+  '/level-4': typeof Level4Route
   '/level-4-dining': typeof Level4DiningRoute
+  '/level-5': typeof Level5Route
   '/level-5-events': typeof Level5EventsRoute
   '/menu': typeof MenuRoute
   '/menu-2': typeof Menu2Route
+  '/reservations': typeof ReservationsRoute
   '/the-space': typeof TheSpaceRoute
 }
 export interface FileRoutesById {
@@ -102,10 +134,14 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
+  '/journal': typeof JournalRoute
+  '/level-4': typeof Level4Route
   '/level-4-dining': typeof Level4DiningRoute
+  '/level-5': typeof Level5Route
   '/level-5-events': typeof Level5EventsRoute
   '/menu': typeof MenuRoute
   '/menu-2': typeof Menu2Route
+  '/reservations': typeof ReservationsRoute
   '/the-space': typeof TheSpaceRoute
 }
 export interface FileRouteTypes {
@@ -116,10 +152,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
+    | '/journal'
+    | '/level-4'
     | '/level-4-dining'
+    | '/level-5'
     | '/level-5-events'
     | '/menu'
     | '/menu-2'
+    | '/reservations'
     | '/the-space'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -128,10 +168,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
+    | '/journal'
+    | '/level-4'
     | '/level-4-dining'
+    | '/level-5'
     | '/level-5-events'
     | '/menu'
     | '/menu-2'
+    | '/reservations'
     | '/the-space'
   id:
     | '__root__'
@@ -140,10 +184,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
+    | '/journal'
+    | '/level-4'
     | '/level-4-dining'
+    | '/level-5'
     | '/level-5-events'
     | '/menu'
     | '/menu-2'
+    | '/reservations'
     | '/the-space'
   fileRoutesById: FileRoutesById
 }
@@ -153,10 +201,14 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
   GalleryRoute: typeof GalleryRoute
+  JournalRoute: typeof JournalRoute
+  Level4Route: typeof Level4Route
   Level4DiningRoute: typeof Level4DiningRoute
+  Level5Route: typeof Level5Route
   Level5EventsRoute: typeof Level5EventsRoute
   MenuRoute: typeof MenuRoute
   Menu2Route: typeof Menu2Route
+  ReservationsRoute: typeof ReservationsRoute
   TheSpaceRoute: typeof TheSpaceRoute
 }
 
@@ -167,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/the-space'
       fullPath: '/the-space'
       preLoaderRoute: typeof TheSpaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservations': {
+      id: '/reservations'
+      path: '/reservations'
+      fullPath: '/reservations'
+      preLoaderRoute: typeof ReservationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/menu-2': {
@@ -190,11 +249,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Level5EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/level-5': {
+      id: '/level-5'
+      path: '/level-5'
+      fullPath: '/level-5'
+      preLoaderRoute: typeof Level5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/level-4-dining': {
       id: '/level-4-dining'
       path: '/level-4-dining'
       fullPath: '/level-4-dining'
       preLoaderRoute: typeof Level4DiningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/level-4': {
+      id: '/level-4'
+      path: '/level-4'
+      fullPath: '/level-4'
+      preLoaderRoute: typeof Level4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -241,12 +321,26 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
   GalleryRoute: GalleryRoute,
+  JournalRoute: JournalRoute,
+  Level4Route: Level4Route,
   Level4DiningRoute: Level4DiningRoute,
+  Level5Route: Level5Route,
   Level5EventsRoute: Level5EventsRoute,
   MenuRoute: MenuRoute,
   Menu2Route: Menu2Route,
+  ReservationsRoute: ReservationsRoute,
   TheSpaceRoute: TheSpaceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

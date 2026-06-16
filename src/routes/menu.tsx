@@ -6,11 +6,13 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Dishes } from "@/components/sections/Dishes";
-import dining from "@/assets/space-dining.jpg";
-import seabass from "@/assets/dish-seabass.jpg";
-import octopus from "@/assets/dish-octopus.jpg";
-import ravioli from "@/assets/dish-ravioli.jpg";
-import spritz from "@/assets/dish-spritz.jpg";
+import { IMG } from "@/lib/images";
+
+const dining = IMG.dining;
+const seabass = IMG.dish3;
+const octopus = IMG.dish2;
+const ravioli = IMG.dish1;
+const spritz = IMG.dish4;
 
 export const Route = createFileRoute("/menu")({
   head: () => ({

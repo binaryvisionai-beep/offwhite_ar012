@@ -1,136 +1,141 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Check, Loader2 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { Eyebrow } from "@/components/Eyebrow";
-import { MenuAndReserve } from "@/components/sections/MenuAndReserve";
-import niche from "@/assets/niche.jpg";
+import { ReservationForm } from "@/components/ReservationForm";
+import { SITE, AMENITIES } from "@/lib/site-data";
+import { IMG } from "@/lib/images";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact & Reservations — The Off White" },
-      { name: "description", content: "Reserve a table, plan a private event, or visit us in Candolim, Goa." },
-      { property: "og:title", content: "Contact — The Off White" },
-      { property: "og:description", content: "Reserve, enquire, or stop by." },
+      { title: "Contact & Location — The Off White Bar & Grill" },
+      { name: "description", content: "Visit us at Sitara Building, Navelim, Margao. Phone, WhatsApp, email, hours, and directions." },
     ],
   }),
   component: ContactPage,
 });
 
 function ContactPage() {
-  // Smooth-scroll to hash on load (e.g. /contact#reserve)
   useEffect(() => {
     const h = window.location.hash.replace("#", "");
     if (!h) return;
     requestAnimationFrame(() => {
-      const el = document.getElementById(h);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById(h)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, []);
 
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title={<>Say hello.<br />We're listening.</>}
-        description="For reservations, private dining or simply directions — reach us in whichever way feels easiest."
-        image={niche}
+        eyebrow="Contact / Location"
+        title={<>We'd Love<br />To Hear From You</>}
+        description="For reservations, private events, or directions — reach us in whichever way feels easiest."
+        image={IMG.interior}
         crumb="Contact"
       />
 
-      {/* Info cards */}
       <section className="bg-[var(--cream)] py-24 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {[
-              { icon: MapPin, title: "Visit", lines: ["The Off White Bar & Grill", "2nd Floor, La Atrium", "Candolim, Goa — 403515"] },
-              { icon: Phone, title: "Reservations", lines: ["+91 12345 67890", "Mon – Sun · 10:00 – 22:00"], action: { label: "Call now", href: "tel:+911234567890" } },
-              { icon: Mail, title: "Write to us", lines: ["hello@theoffwhite.com", "events@theoffwhite.com"], action: { label: "Email", href: "mailto:hello@theoffwhite.com" } },
+              {
+                icon: MapPin,
+                title: "Visit",
+                lines: [SITE.address.line1, SITE.address.line2, SITE.address.city],
+                action: { label: "Get Directions", href: SITE.mapsUrl },
+              },
+              {
+                icon: Phone,
+                title: "Reservations",
+                lines: [SITE.phone, "Mon – Sun · 10:00 – 22:00"],
+                action: { label: "WhatsApp", href: `https://wa.me/${SITE.whatsapp}` },
+              },
+              {
+                icon: Mail,
+                title: "Email",
+                lines: [SITE.email, SITE.eventsEmail],
+                action: { label: "Email Us", href: `mailto:${SITE.email}` },
+              },
             ].map((c, i) => (
               <Reveal key={c.title} delay={i * 0.08}>
-                <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.5 }} className="h-full bg-[var(--cream-warm)] p-10 rounded-sm border border-[var(--border)]/60">
-                  <div className="w-12 h-12 rounded-full bg-[var(--cocoa)]/10 text-[var(--cocoa)] flex items-center justify-center">
-                    <c.icon size={18} />
-                  </div>
-                  <h3 className="mt-6 text-2xl text-[var(--ink)]">{c.title}</h3>
-                  <div className="mt-4 space-y-1 text-[var(--ink-muted)] text-[15px] leading-[1.85]">
+                <div className="h-full bg-[var(--cream-warm)] p-10 border border-[var(--border)]/60 gold-glow-hover">
+                  <c.icon size={20} className="text-[var(--gold)]" />
+                  <h3 className="mt-6 text-2xl text-[var(--ink)] font-normal">{c.title}</h3>
+                  <div className="mt-4 space-y-1 text-[var(--ink-muted)] text-[15px] leading-[1.85] font-light">
                     {c.lines.map((l) => <div key={l}>{l}</div>)}
                   </div>
-                  {c.action && (
-                    <a href={c.action.href} className="mt-6 inline-block text-[11px] uppercase tracking-[0.24em] text-[var(--cocoa)] border-b border-[var(--cocoa)]/40 pb-0.5 hover:border-[var(--cocoa)]">
-                      {c.action.label}
-                    </a>
-                  )}
-                </motion.div>
+                  <a href={c.action.href} target={c.action.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="mt-6 inline-block text-[11px] uppercase tracking-[0.24em] text-[var(--cocoa)] border-b border-[var(--cocoa)]/40 pb-0.5 hover:border-[var(--cocoa)]">
+                    {c.action.label}
+                  </a>
+                </div>
               </Reveal>
             ))}
           </div>
 
-          {/* Hours + socials strip */}
           <Reveal className="mt-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#EFE3D1] rounded-sm px-8 lg:px-12 py-10 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[var(--cream-warm)] px-8 lg:px-12 py-10 items-center border border-[var(--border)]/60">
               <div className="flex items-start gap-4">
-                <Clock size={22} className="text-[var(--cocoa)] mt-1" />
+                <Clock size={22} className="text-[var(--gold)] mt-1" />
                 <div>
-                  <h4 className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[var(--ink)]">Opening Hours</h4>
-                  <div className="mt-3 text-[var(--ink-muted)] text-[15px] leading-[1.9]">
-                    <div>Mon – Thu · <span className="text-[var(--ink)]">12:00 PM – 11:00 PM</span></div>
-                    <div>Fri – Sun · <span className="text-[var(--ink)]">12:00 PM – 12:00 AM</span></div>
+                  <h4 className="text-[11px] uppercase tracking-[0.24em] font-medium text-[var(--ink)]">Opening Hours</h4>
+                  <div className="mt-3 text-[var(--ink-muted)] text-[15px] leading-[1.9] font-light">
+                    <div>Mon – Thu · <span className="text-[var(--ink)]">{SITE.hours.weekday}</span></div>
+                    <div>Fri – Sun · <span className="text-[var(--ink)]">{SITE.hours.weekend}</span></div>
+                    <p className="mt-2 text-[13px]">{SITE.hours.kitchen}</p>
                   </div>
                 </div>
               </div>
-              <div className="flex md:justify-end items-center gap-4 text-[var(--ink)]">
-                <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--ink-muted)]">Follow</span>
-                <a aria-label="Instagram" href="#" className="p-2 rounded-full hover:bg-white/60 transition-colors"><Instagram size={18} /></a>
-                <a aria-label="Facebook" href="#" className="p-2 rounded-full hover:bg-white/60 transition-colors"><Facebook size={18} /></a>
-                <a aria-label="TripAdvisor" href="#" className="text-[11px] tracking-widest font-bold px-2 py-1 hover:bg-white/60 rounded">TA</a>
+              <div className="flex items-center gap-4 justify-center md:justify-end">
+                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[var(--ink-muted)] hover:text-[var(--gold)]"><Instagram size={20} /></a>
+                <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-[var(--ink-muted)] hover:text-[var(--gold)]"><Facebook size={20} /></a>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Reservation (reuse) */}
-      <MenuAndReserve />
-
-      {/* Enquiry form */}
-      <section id="enquire" className="bg-[var(--cream-warm)] py-24 lg:py-32 scroll-mt-24">
-        <div className="mx-auto max-w-[1100px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16 items-start">
+      <section className="bg-[var(--cream-warm)] py-24 lg:py-28">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <Reveal>
-            <Eyebrow>Private Enquiry</Eyebrow>
-            <h2 className="mt-4 text-[clamp(1.8rem,3vw,2.6rem)] text-[var(--ink)] leading-[1.1]">
-              Hosting something<br />special?
-            </h2>
-            <p className="mt-6 text-[var(--ink-muted)] leading-[1.9]">
-              Tell us about your occasion — date, guest count, and the mood you're after. Our team will respond within 24 hours
-              with a proposal tailored to you.
+            <p className="label-eyebrow">Find Us</p>
+            <h2 className="mt-4 heading-section text-[clamp(1.8rem,3vw,2.6rem)]">How to Reach</h2>
+            <p className="mt-6 text-[var(--ink-muted)] font-light leading-[1.9]">
+              Located on the 4th Floor of Sitara Building in Navelim, Margao. Ample parking available.
+              Elevator access to Level 4 and Level 5.
             </p>
-            <div className="mt-8 space-y-3 text-[var(--ink-muted)] text-sm">
-              <div className="flex items-center gap-2"><Mail size={14} className="text-[var(--cocoa)]" /> events@theoffwhite.com</div>
-              <div className="flex items-center gap-2"><Phone size={14} className="text-[var(--cocoa)]" /> +91 12345 67890</div>
+            <ul className="mt-6 space-y-2">
+              {AMENITIES.map((a) => (
+                <li key={a} className="text-[var(--ink-muted)] font-light flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-[var(--gold)]" />{a}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 aspect-video overflow-hidden border border-[var(--border)] gold-glow">
+              <iframe title="The Off White map" src={SITE.mapsEmbed} className="h-full w-full" loading="lazy" />
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <EnquiryForm />
+            <div id="contact-form">
+              <p className="label-eyebrow">Get in Touch</p>
+              <h2 className="mt-4 heading-section text-[clamp(1.8rem,3vw,2.6rem)]">Send a Message</h2>
+              <ContactForm />
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Map */}
-      <section className="bg-[var(--cream)] pb-24">
-        <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-          <Reveal>
-            <div className="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden rounded-sm border border-[var(--border)] shadow-[0_30px_80px_-40px_rgba(43,33,24,0.35)]">
-              <iframe
-                title="The Off White on map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=73.7551%2C15.5111%2C73.7751%2C15.5311&layer=mapnik&marker=15.5211%2C73.7651"
-                className="h-full w-full"
-                loading="lazy"
-              />
+      <section id="reserve" className="bg-[var(--cream)] py-24 lg:py-28">
+        <div className="mx-auto max-w-[800px] px-6 lg:px-10">
+          <Reveal className="text-center mb-10">
+            <p className="label-eyebrow">Reservations</p>
+            <h2 className="mt-4 heading-section text-[clamp(1.8rem,3vw,2.4rem)]">Book Your Table</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="bg-[var(--cream-warm)] p-8 lg:p-10 border border-[var(--border)]/60 gold-glow">
+              <ReservationForm />
             </div>
           </Reveal>
         </div>
@@ -139,59 +144,48 @@ function ContactPage() {
   );
 }
 
-function EnquiryForm() {
+function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [data, setData] = useState({ name: "", email: "", type: "", date: "", guests: "", message: "" });
+  const [data, setData] = useState({ name: "", email: "", phone: "", message: "" });
 
-  const set = (k: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+  const set = (k: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setData((d) => ({ ...d, [k]: e.target.value }));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!data.name || !data.email || !data.type || !data.message) { setStatus("error"); return; }
+    if (!data.name || !data.email || !data.message) {
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
-    setTimeout(() => setStatus("success"), 1400);
+    const subject = encodeURIComponent(`Contact from ${data.name}`);
+    const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\n\n${data.message}`);
+    setTimeout(() => {
+      window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+      setStatus("success");
+    }, 600);
   };
 
-  const cls = "w-full bg-[var(--cream)] border border-[var(--border)] px-4 py-3.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/80 outline-none focus:border-[var(--cocoa)] transition-colors";
+  const inputCls = "w-full bg-white/60 border border-[var(--border)] px-4 py-3.5 text-[15px] outline-none focus:border-[var(--gold)] font-light";
 
   if (status === "success") {
     return (
-      <div className="bg-[var(--cream)] arch-top px-8 py-14 text-center shadow-[0_30px_80px_-40px_rgba(43,33,24,0.45)]">
-        <div className="w-14 h-14 mx-auto rounded-full bg-[var(--cocoa)] flex items-center justify-center text-white"><Check /></div>
-        <h3 className="mt-5 text-2xl text-[var(--ink)]">Enquiry Received</h3>
-        <p className="mt-2 text-sm text-[var(--ink-muted)] max-w-sm mx-auto">Thank you, {data.name}. Our events team will be in touch within 24 hours.</p>
+      <div className="mt-8 text-center py-8">
+        <Check className="mx-auto text-[var(--cocoa)]" size={28} />
+        <p className="mt-4 text-[var(--ink-muted)] font-light">Your email client should open shortly.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="bg-[var(--cream)] arch-top px-7 lg:px-10 py-10 lg:py-12 space-y-4 shadow-[0_30px_80px_-40px_rgba(43,33,24,0.45)]">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input className={cls} placeholder="Your Name" value={data.name} onChange={set("name")} />
-        <input className={cls} placeholder="Email" type="email" value={data.email} onChange={set("email")} />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <select className={cls + " appearance-none"} value={data.type} onChange={set("type")}>
-          <option value="">Occasion</option>
-          <option>Private Dining</option>
-          <option>Celebration</option>
-          <option>Wine Evening</option>
-          <option>Venue Buyout</option>
-          <option>Other</option>
-        </select>
-        <input type="date" className={cls} value={data.date} onChange={set("date")} />
-      </div>
-      <select className={cls + " appearance-none"} value={data.guests} onChange={set("guests")}>
-        <option value="">Approx. guests</option>
-        {["2 – 6","6 – 12","12 – 20","20 – 40","40 – 90","Full buyout"].map(g => <option key={g}>{g}</option>)}
-      </select>
-      <textarea rows={5} className={cls} placeholder="Tell us a little about what you're planning…" value={data.message} onChange={set("message")} />
-
-      {status === "error" && <p className="text-sm text-[var(--cocoa-dark)]">Please complete name, email, occasion and a short message.</p>}
-
-      <button disabled={status === "loading"} className="w-full inline-flex items-center justify-center gap-2 bg-[var(--cocoa)] hover:bg-[var(--cocoa-dark)] text-white py-4 text-xs uppercase tracking-[0.28em] font-semibold transition-colors disabled:opacity-70">
-        {status === "loading" ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : "Send Enquiry"}
+    <form onSubmit={submit} className="mt-8 space-y-4">
+      <input className={inputCls} placeholder="Your Name" value={data.name} onChange={set("name")} />
+      <input className={inputCls} type="email" placeholder="Email" value={data.email} onChange={set("email")} />
+      <input className={inputCls} placeholder="Phone (optional)" value={data.phone} onChange={set("phone")} />
+      <textarea className={inputCls + " min-h-[120px] resize-none"} placeholder="Your message" value={data.message} onChange={set("message")} />
+      {status === "error" && <p className="text-sm text-[var(--cocoa-dark)]">Please fill in required fields.</p>}
+      <button type="submit" disabled={status === "loading"} className="btn-gold w-full py-4">
+        {status === "loading" ? <Loader2 className="mx-auto animate-spin" size={18} /> : "Send Message"}
       </button>
     </form>
   );

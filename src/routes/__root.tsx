@@ -10,23 +10,25 @@ import {
 
 import appCss from "../styles.css?url";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { Header } from "@/components/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { TopNav } from "@/components/layout/TopNav";
 import { Footer } from "@/components/sections/Footer";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { LuxuryCursor } from "@/components/luxury/LuxuryCursor";
+import { PageEntrance } from "@/components/luxury/PageEntrance";
+import { SITE } from "@/lib/site-data";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[60vh] items-center justify-center px-4 pt-20">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <h1 className="heading-display text-7xl">404</h1>
+        <h2 className="mt-4 text-xl text-[var(--ink)] font-normal">Page not found</h2>
+        <p className="mt-2 text-[15px] text-[var(--ink-muted)] font-light">
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+          <Link to="/" className="btn-primary">
             Go home
           </Link>
         </div>
@@ -40,12 +42,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[60vh] items-center justify-center px-4 pt-20">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+        <h1 className="text-xl font-normal tracking-tight text-[var(--ink)]">
+          This page didn&apos;t load
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-[15px] text-[var(--ink-muted)] font-light">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -54,16 +56,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-primary"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <Link to="/" className="btn-outline">
             Go home
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -75,16 +74,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#F7F2EB" },
+      { name: "theme-color", content: "#e8e4dc" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "format-detection", content: "telephone=no" },
-      { title: "The Off White — Mediterranean Fine Dining" },
-      { name: "description", content: "Fine dining, crafted cocktails, Mediterranean soul. Reserve your table at The Off White in Candolim, Goa." },
+      { title: "The Off White Bar & Grill — South Goa" },
+      { name: "description", content: SITE.description },
       { name: "author", content: "The Off White" },
-      { property: "og:title", content: "The Off White — Mediterranean Fine Dining" },
-      { property: "og:description", content: "Where architecture meets cuisine." },
+      { property: "og:title", content: "The Off White Bar & Grill" },
+      { property: "og:description", content: SITE.tagline },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -93,7 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Italianno&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Italianno&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -121,12 +123,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <main className="min-h-screen bg-[var(--cream)]">
+      <PageEntrance />
+      <LuxuryCursor />
+      <Sidebar />
+      <TopNav />
+      <div className="main-content min-h-screen bg-[var(--beige)] pt-14 lg:pt-0">
         <SmoothScroll />
-        <Header />
         <Outlet />
         <Footer />
-      </main>
+      </div>
+      <WhatsAppFloat />
     </QueryClientProvider>
   );
 }

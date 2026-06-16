@@ -1,45 +1,108 @@
-import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal } from "../Reveal";
-import { Eyebrow } from "../Eyebrow";
-import seabass from "@/assets/dish-seabass.jpg";
-import octopus from "@/assets/dish-octopus.jpg";
-import ravioli from "@/assets/dish-ravioli.jpg";
-import spritz from "@/assets/dish-spritz.jpg";
-
-const items = [
-  { img: seabass, name: "Herb Crusted Sea Bass", notes: "Olive · Fennel · Citrus" },
-  { img: octopus, name: "Grilled Octopus", notes: "Smoked Paprika · Lemon · Chickpea" },
-  { img: ravioli, name: "Truffle Ravioli", notes: "Wild Mushrooms · Parmesan · Truffle Oil" },
-  { img: spritz, name: "Signature Off White Spritz", notes: "Elderflower · Citrus · Prosecco" },
-];
+import { ScriptLabel } from "@/components/luxury/ScriptLabel";
+import { LuxButton } from "@/components/luxury/LuxButton";
+import { SIGNATURE_DISHES } from "@/lib/site-data";
+import { IMG } from "@/lib/images";
+import { EASE_LUXURY } from "@/lib/motion";
 
 export function Dishes() {
+  const [active, setActive] = useState(0);
+  const dish = SIGNATURE_DISHES[active];
+  const dishImg = IMG[dish.img as keyof typeof IMG];
+
+  const prev = () => setActive((i) => (i === 0 ? SIGNATURE_DISHES.length - 1 : i - 1));
+  const next = () => setActive((i) => (i === SIGNATURE_DISHES.length - 1 ? 0 : i + 1));
+
   return (
-    <section id="menu" className="bg-[var(--cream)] py-24 lg:py-32">
-      <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-        <Reveal className="text-center">
-          <Eyebrow>Signature Dishes</Eyebrow>
-          <h2 className="mt-4 text-[clamp(2rem,3.6vw,3.2rem)] text-[var(--ink)]">Art on a Plate</h2>
+    <section id="culinary" className="bg-[var(--cream)] section-pad relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(184,138,82,0.06)_0%,transparent_50%)] pointer-events-none" />
+
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 relative">
+        <Reveal className="text-center mb-16">
+          <ScriptLabel>The Culinary Gallery</ScriptLabel>
+          <h2 className="mt-4 heading-section text-[clamp(2rem,3.8vw,3.4rem)]">Art on a Plate</h2>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-2 gap-6 md:gap-8 lg:grid-cols-4">
-          {items.map((d, i) => (
-            <Reveal key={d.name} delay={i * 0.08}>
-              <div className="group text-center">
-                <div className="overflow-hidden arch-top bg-[var(--cream-warm)] transition-shadow duration-500 group-hover:shadow-[0_25px_60px_-25px_rgba(43,33,24,0.4)]">
-                  <img src={d.img} alt={d.name} width={768} height={896} loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
-                </div>
-                <h3 className="mt-6 text-xl text-[var(--ink)]">{d.name}</h3>
-                <div className="mx-auto mt-2 h-px w-8 bg-[var(--gold)]/60" />
-                <p className="mt-3 text-[12px] tracking-[0.12em] text-[var(--ink-muted)]">{d.notes}</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <Reveal variant="scale">
+            <div className="relative lux-card">
+              <span className="chef-badge absolute top-6 left-6 z-10">Chef&apos;s Signature</span>
+              <div className="lux-image-frame gold-glow overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={dish.name}
+                    src={dishImg}
+                    alt={dish.name}
+                    initial={{ opacity: 0, scale: 1.08 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.85, ease: EASE_LUXURY }}
+                    className="w-full h-[380px] sm:h-[460px] lg:h-[540px] object-cover"
+                  />
+                </AnimatePresence>
               </div>
-            </Reveal>
-          ))}
+            </div>
+          </Reveal>
+
+          <Reveal variant="slide-right" delay={0.1}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={dish.name}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.6, ease: EASE_LUXURY }}
+              >
+                <p className="label-eyebrow">Featured Dish</p>
+                <h3 className="mt-4 heading-section text-[clamp(2.2rem,3.5vw,3rem)]">{dish.name}</h3>
+                <p className="mt-3 text-[var(--gold)] text-xl font-light tracking-wide">{dish.price}</p>
+                <p className="mt-5 text-[var(--ink-muted)] text-[17px] font-light italic leading-[1.9]">{dish.notes}</p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-10 flex items-center gap-4">
+              <button onClick={prev} aria-label="Previous dish" data-cursor="hover" className="lux-btn lux-btn-outline !p-3 !px-3">
+                <ChevronLeft size={20} />
+              </button>
+              <button onClick={next} aria-label="Next dish" data-cursor="hover" className="lux-btn lux-btn-outline !p-3 !px-3">
+                <ChevronRight size={20} />
+              </button>
+              <div className="flex gap-2 ml-2">
+                {SIGNATURE_DISHES.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActive(i)}
+                    aria-label={`Go to dish ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-500 ${
+                      i === active ? "w-8 bg-[var(--gold)]" : "w-1.5 bg-[var(--border)] hover:bg-[var(--gold)]/50"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+              {SIGNATURE_DISHES.map((d, i) => (
+                <button
+                  key={d.name}
+                  onClick={() => setActive(i)}
+                  data-cursor="hover"
+                  className={`shrink-0 w-24 h-28 overflow-hidden lux-card transition-all duration-500 ${
+                    i === active ? "ring-2 ring-[var(--gold)] opacity-100 scale-105" : "opacity-45 hover:opacity-80"
+                  }`}
+                >
+                  <img src={IMG[d.img as keyof typeof IMG]} alt={d.name} className="h-full w-full object-cover lux-card-img" />
+                </button>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
-        <Reveal className="mt-14 text-center">
-          <Link to="/menu" className="btn-outline">Explore Full Menu</Link>
+        <Reveal className="mt-16 text-center">
+          <LuxButton to="/menu" variant="outline">Explore Full Menu</LuxButton>
         </Reveal>
       </div>
     </section>

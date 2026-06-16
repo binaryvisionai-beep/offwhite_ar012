@@ -1,6 +1,9 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { Eyebrow } from "./Eyebrow";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { EASE_LUXURY } from "@/lib/motion";
 
 export function PageHero({
   eyebrow,
@@ -15,40 +18,52 @@ export function PageHero({
   image: string;
   crumb: string;
 }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : ["0%", "25%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
   return (
-    <section className="relative h-[78svh] min-h-[460px] sm:min-h-[520px] lg:min-h-[600px] w-full overflow-hidden">
-      <motion.div
-        initial={{ scale: 1.12 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0"
-      >
-        <img src={image} alt="" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65" />
+    <section ref={ref} className="relative h-[78svh] min-h-[480px] sm:min-h-[540px] lg:min-h-[620px] w-full overflow-hidden">
+      <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
+        <motion.div
+          initial={{ scale: 1.14 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2, ease: EASE_LUXURY }}
+          className="absolute inset-0"
+        >
+          <img src={image} alt="" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/70" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(212,184,150,0.1)_0%,transparent_55%)]" />
+        </motion.div>
       </motion.div>
 
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white">
+      <motion.div
+        style={{ opacity }}
+        className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white"
+      >
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.7 }}
+          initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ delay: 0.3, duration: 0.8, ease: EASE_LUXURY }}
         >
           <Eyebrow>{eyebrow}</Eyebrow>
         </motion.div>
         <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 font-serif text-[clamp(2.4rem,5.6vw,4.6rem)] leading-[1.05] font-normal max-w-4xl"
+          initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ delay: 0.5, duration: 1, ease: EASE_LUXURY }}
+          className="mt-6 heading-display text-[clamp(2.4rem,5.6vw,4.8rem)] max-w-4xl text-white"
         >
           {title}
         </motion.h1>
         {description && (
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            className="mt-6 max-w-2xl text-[15px] text-white/85 leading-[1.85]"
+            transition={{ delay: 0.75, duration: 0.8, ease: EASE_LUXURY }}
+            className="mt-7 max-w-2xl text-[16px] text-white/80 leading-[1.95] font-light"
           >
             {description}
           </motion.p>
@@ -56,15 +71,15 @@ export function PageHero({
         <motion.nav
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 0.6 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.3em] text-white/80 flex items-center gap-3"
+          transition={{ delay: 1, duration: 0.6 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.32em] text-white/70 flex items-center gap-3"
           aria-label="Breadcrumb"
         >
-          <Link to="/" className="hover:text-white transition-colors">Home</Link>
-          <span aria-hidden>/</span>
+          <Link to="/" data-cursor="hover" className="hover:text-white transition-colors duration-400">Home</Link>
+          <span aria-hidden className="text-[var(--gold-light)]">/</span>
           <span className="text-white">{crumb}</span>
         </motion.nav>
-      </div>
+      </motion.div>
     </section>
   );
 }

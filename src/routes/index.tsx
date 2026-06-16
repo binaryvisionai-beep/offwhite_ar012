@@ -2,15 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/sections/Hero";
 import { Story } from "@/components/sections/Story";
 import { Dishes } from "@/components/sections/Dishes";
-import { Space } from "@/components/sections/Space";
-import { MenuAndReserve } from "@/components/sections/MenuAndReserve";
+import { Atmosphere } from "@/components/sections/Atmosphere";
+import { Levels } from "@/components/sections/Levels";
+import { ReserveSection } from "@/components/sections/ReserveSection";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { LivingWall } from "@/components/sections/LivingWall";
+import { LocationSection } from "@/components/sections/LocationSection";
+import { SectionNav } from "@/components/layout/SectionNav";
+import { SITE } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Off White — Fine Dining, Crafted Cocktails, Mediterranean Soul" },
-      { name: "description", content: "Where architecture meets cuisine. Luxury Mediterranean restaurant in Candolim, Goa. Reserve your table for an unforgettable experience." },
+      { title: "The Off White Bar & Grill — Fine Dining & Events in South Goa" },
+      {
+        name: "description",
+        content: SITE.description,
+      },
+      { name: "keywords", content: "fine dining Navelim Goa, events venue South Goa, best restaurant Margao, Level 4 fine dining, Level 5 events" },
     ],
   }),
   component: Home,
@@ -19,12 +28,16 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
+      <SectionNav />
       <Hero />
       <Story />
       <Dishes />
-      <Space />
-      <MenuAndReserve />
+      <Atmosphere />
+      <Levels />
+      <ReserveSection />
       <Testimonials />
+      <LivingWall />
+      <LocationSection />
     </>
   );
 }

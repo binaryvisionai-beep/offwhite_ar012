@@ -1,13 +1,13 @@
 {
-  "name": "The Off White — Bar & Grill",
+  "name": "The Off White Bar & Grill",
   "short_name": "Off White",
-  "description": "Fine Dining · Crafted Cocktails · Mediterranean Soul",
+  "description": "Global Flavours. Timeless Experiences. Fine Dining & Events in South Goa.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F2EB",
-  "theme_color": "#F7F2EB",
+  "background_color": "#e8e4dc",
+  "theme_color": "#e8e4dc",
   "icons": [
     { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }
   ]
