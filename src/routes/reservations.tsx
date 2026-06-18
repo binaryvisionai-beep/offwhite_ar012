@@ -27,7 +27,7 @@ function ReservationsPage() {
         crumb="Reservations"
       />
 
-      <section className="bg-[var(--cream-warm)] py-24 lg:py-32">
+      <section className="bg-reserve-section py-24 lg:py-32">
         <div className="mx-auto max-w-[800px] px-6 lg:px-10">
           <Reveal className="text-center mb-12">
             <p
@@ -39,7 +39,7 @@ function ReservationsPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="bg-[var(--cream)] p-8 lg:p-12 border border-[var(--border)]/60 gold-glow">
+            <div className="reserve-form-panel p-8 lg:p-12 gold-glow">
               <ReservationForm />
             </div>
           </Reveal>

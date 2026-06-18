@@ -39,7 +39,7 @@ export function PageHero({
 
       <motion.div
         style={{ opacity }}
-        className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
+        className="page-hero-dark-text relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
       >
         <div className="hero-content-panel max-w-3xl px-8 py-10 lg:px-12 lg:py-11">
           <motion.div
@@ -53,7 +53,7 @@ export function PageHero({
             initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ delay: 0.5, duration: 1, ease: EASE_LUXURY }}
-            className="mt-6 heading-display text-[clamp(2.4rem,5.6vw,4.8rem)] max-w-4xl text-[var(--ink)] hero-legibility"
+            className="mt-6 heading-display text-[clamp(2.4rem,5.6vw,4.8rem)] max-w-4xl hero-legibility"
           >
             {title}
           </motion.h1>
@@ -62,7 +62,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75, duration: 0.8, ease: EASE_LUXURY }}
-              className="mt-7 max-w-2xl mx-auto text-[16px] text-[var(--ink-muted)] leading-[1.95] font-light"
+              className="mt-7 max-w-2xl mx-auto text-[16px] leading-[1.95] font-normal"
             >
               {description}
             </motion.p>
@@ -73,12 +73,12 @@ export function PageHero({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.6 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.32em] text-[var(--ink-muted)] flex items-center gap-3 hero-legibility px-4 py-2 rounded-sm bg-[var(--ivory)]/55 backdrop-blur-sm"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.32em] flex items-center gap-3 hero-legibility px-4 py-2 rounded-sm bg-[var(--ivory)]/55 backdrop-blur-sm"
           aria-label="Breadcrumb"
         >
-          <Link to="/" className="hover:text-[var(--cocoa)] transition-colors duration-400">Home</Link>
+          <Link to="/" className="hover:text-[var(--cocoa-dark)] transition-colors duration-400">Home</Link>
           <span aria-hidden className="text-[var(--gold)]">/</span>
-          <span className="text-[var(--ink)]">{crumb}</span>
+          <span className="font-medium">{crumb}</span>
         </motion.nav>
       </motion.div>
     </section>

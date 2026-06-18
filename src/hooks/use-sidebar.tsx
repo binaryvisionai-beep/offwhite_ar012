@@ -9,7 +9,7 @@ type SidebarContextValue = {
 const SidebarContext = createContext<SidebarContextValue | null>(null);
 
 const STORAGE_KEY = "offwhite-sidebar-collapsed";
-export const SIDEBAR_WIDTH = 440;
+export const SIDEBAR_WIDTH = 400;
 const OPEN_WIDTH = `${SIDEBAR_WIDTH}px`;
 
 export function SidebarProvider({ children }: { children: ReactNode }) {

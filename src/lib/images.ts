@@ -43,12 +43,18 @@ import view33 from "@/assets2/offwhiteview33.JPG";
 import view43 from "@/assets2/offwhiteview43.JPG";
 import founder from "@/assets2/owners.JPG";
 import founder2 from "@/assets2/owner2.JPG";
-import chef from "@/assets2/IAM.JPG";
-import emblem from "@/assets2/Level4_level5_emblem_connector_circle_homepage.png";
+import emblem from "@/assets2/emblem22.png";
 import sidebarFrame from "@/assets2/sidebar.png";
 import buttonFilled from "@/assets2/button.png";
 import buttonOutline from "@/assets2/buttonborder.png";
 import goldTexture from "@/assets2/goldaestheic_texturedimage.png";
+import atmosphereCardBorder from "@/assets2/atmosphere_cardborder.png";
+import textureWatercolor from "@/assets2/Abstract_beige_watercolor_paper_texture_or_background.jpg";
+import textureTropicalWallpaper from "@/assets2/Elegant_beige_wallpaper_texture_with_embossed_tropical_leaves_and_golden_glitter_contours.jpg";
+import textureHandmadePaper from "@/assets2/Light_beige_handmade_paper_texture_with_subtle_fibers_and_natural_imperfections_Natural_fiber_paper_with_subtle_grain.jpg";
+import textureWatercolourPaper from "@/assets2/Water_colour_paper_texture_background_in_light_beige_tone.jpg";
+import textureCreamPaper from "@/assets2/Texture_of_light_cream_paper_for_watercolor_and_artwork_gentle_background.jpg";
+import texturePalmPattern from "@/assets2/Seamless_pattern_with_tropical_leaf_palm.jpg";
 import offWhiteView from "@/assets2/OffWhite_View.png";
 
 export const UI = {
@@ -57,6 +63,16 @@ export const UI = {
   buttonOutline,
   goldTexture,
   emblem,
+  atmosphereCardBorder,
+} as const;
+
+export const TEXTURES = {
+  watercolor: textureWatercolor,
+  tropicalWallpaper: textureTropicalWallpaper,
+  handmadePaper: textureHandmadePaper,
+  watercolourPaper: textureWatercolourPaper,
+  creamPaper: textureCreamPaper,
+  palmPattern: texturePalmPattern,
 } as const;
 
 /** Site photography — `assets2` */
@@ -85,7 +101,9 @@ export const IMG = {
   offWhiteView,
 } as const;
 
-export const HERO_SLIDES = [heroSec, offWhiteView] as const;
+export const HOME_HERO = heroSec;
+
+export const HERO_SLIDES = [heroSec] as const;
 
 export const PAGE_HERO = {
   about: offWhiteView,
@@ -121,7 +139,7 @@ export const GALLERY = [
   { src: view12, cat: "Interiors", label: "Artisan details" },
   { src: view14, cat: "Level 5", label: "Events venue" },
   { src: founder, cat: "Team", label: "Founder" },
-  { src: chef, cat: "Team", label: "Executive chef" },
+  { src: founder2, cat: "Team", label: "Executive chef" },
   { src: food5, cat: "Food", label: "Global flavours" },
   { src: food12, cat: "Food", label: "Signature starter" },
   { src: dessert5, cat: "Food", label: "Pastry selection" },

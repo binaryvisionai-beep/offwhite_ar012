@@ -1,15 +1,12 @@
 import { Reveal } from "../Reveal";
 import { ScriptLabel } from "@/components/luxury/ScriptLabel";
-import { TornDivider } from "@/components/luxury/TornDivider";
 import { LuxButton } from "@/components/luxury/LuxButton";
 import { IMG } from "@/lib/images";
 import { SIGNATURE_EXPERIENCES } from "@/lib/site-data";
 
 export function Story() {
   return (
-    <section id="story" className="relative bg-[var(--cream-warm)] section-pad overflow-hidden bg-linen">
-      <TornDivider color="var(--beige)" flip className="absolute top-0 left-0" />
-
+    <section id="story" className="relative bg-section-unified pb-28 lg:pb-36">
       <svg className="absolute right-0 top-1/3 w-[480px] opacity-[0.05] hidden xl:block pointer-events-none" viewBox="0 0 200 400" fill="none" aria-hidden>
         <path d="M100 380 C90 280 95 180 100 20" stroke="#2B2118" strokeWidth="0.8" />
         {Array.from({ length: 16 }).map((_, i) => (
@@ -20,7 +17,7 @@ export function Story() {
         ))}
       </svg>
 
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1320px] px-6 pt-6 lg:px-12 lg:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <Reveal variant="slide-left" className="lg:col-span-5 lg:order-1 order-2">
             <ScriptLabel className="text-[var(--cocoa)]">Our Story</ScriptLabel>

@@ -12,8 +12,8 @@ const SIDEBAR_TOP = "top-[6rem] sm:top-[6.5rem] lg:top-[7rem]";
 
 function SidebarFrame({ children, onClose }: { children: React.ReactNode; onClose?: () => void }) {
   return (
-    <div className="relative h-full w-full min-h-0 flex justify-center">
-      <div className="relative h-full w-[min(420px,100%)] max-w-[420px]">
+    <div className="relative h-full w-full min-h-0 flex justify-start">
+      <div className="relative h-full w-[min(400px,100%)] max-w-[400px] -ml-1">
         <img
           src={UI.sidebar}
           alt=""
@@ -26,13 +26,13 @@ function SidebarFrame({ children, onClose }: { children: React.ReactNode; onClos
             type="button"
             onClick={onClose}
             aria-label="Close sidebar"
-            className="sidebar-collapse-btn absolute z-30 left-0 top-1/2 -translate-y-1/2 -translate-x-[40%]"
+            className="sidebar-collapse-btn absolute z-30 left-0 top-1/2 -translate-y-1/2 -translate-x-[18%]"
           >
             <ChevronLeft size={18} strokeWidth={1.5} />
           </button>
         )}
 
-        <div className="relative z-10 flex flex-col h-full min-h-0 pt-[4.5rem] pb-[4rem] pl-10 pr-9 sm:pl-11 sm:pr-10">
+        <div className="relative z-10 flex flex-col h-full min-h-0 pt-[4.5rem] pb-[4rem] pl-7 pr-8 sm:pl-8 sm:pr-9">
           {children}
         </div>
       </div>
@@ -120,7 +120,7 @@ export function Sidebar() {
     };
   }, [mobileOpen]);
 
-  const asideClass = `fixed left-0 bottom-0 z-50 w-[440px] flex-col pointer-events-none bg-transparent ${SIDEBAR_TOP}`;
+  const asideClass = `fixed left-0 bottom-0 z-50 w-[min(400px,92vw)] flex-col pointer-events-none bg-transparent ${SIDEBAR_TOP}`;
 
   return (
     <>
@@ -156,7 +156,7 @@ export function Sidebar() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 32, stiffness: 300 }}
-              className={`lg:hidden ${asideClass} w-[min(440px,94vw)]`}
+              className={`lg:hidden ${asideClass} w-[min(400px,94vw)]`}
             >
               <SidebarFrame onClose={() => setMobileOpen(false)}>
                 <SidebarNav onNavigate={() => setMobileOpen(false)} />

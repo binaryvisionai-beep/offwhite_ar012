@@ -14,8 +14,7 @@ export function Testimonials() {
   const next = () => setActive((i) => (i === TESTIMONIALS.length - 1 ? 0 : i + 1));
 
   return (
-    <section id="testimonials" className="bg-[var(--cream)] section-pad relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(184,138,82,0.06)_0%,transparent_50%)] pointer-events-none" />
+    <section id="testimonials" className="bg-section-unified section-pad">
 
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">

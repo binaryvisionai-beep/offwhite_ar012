@@ -6,7 +6,7 @@ import { Instagram } from "lucide-react";
 
 export function LivingWall() {
   return (
-    <section id="living-wall" className="bg-[var(--cream-warm)] section-pad bg-paper">
+    <section id="living-wall" className="bg-texture-palm-soft section-pad">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <Reveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
           <div>

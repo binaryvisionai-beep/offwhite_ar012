@@ -39,7 +39,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --sidebar-width: 440px;
+  --sidebar-width: 400px;
 }
 
 :root {
@@ -136,14 +136,165 @@
       url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
   }
 
+  .bg-texture-watercolor {
+    background-color: var(--cream-warm);
+    background-image: url("./assets2/Abstract_beige_watercolor_paper_texture_or_background.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-texture-handmade {
+    background-color: var(--parchment);
+    background-image: url("./assets2/Light_beige_handmade_paper_texture_with_subtle_fibers_and_natural_imperfections_Natural_fiber_paper_with_subtle_grain.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-texture-watercolour {
+    background-color: var(--cream);
+    background-image: url("./assets2/Water_colour_paper_texture_background_in_light_beige_tone.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-texture-tropical {
+    background-color: var(--cream);
+    background-image: url("./assets2/Elegant_beige_wallpaper_texture_with_embossed_tropical_leaves_and_golden_glitter_contours.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-texture-cream-paper {
+    background-color: var(--cream);
+    background-image: url("./assets2/Texture_of_light_cream_paper_for_watercolor_and_artwork_gentle_background.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-section-unified {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--cream);
+    background-image: url("./assets2/Texture_of_light_cream_paper_for_watercolor_and_artwork_gentle_background.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-section-unified::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(184, 138, 82, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-section-unified > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .bg-texture-palm-soft {
+    background-color: var(--cream-warm);
+    background-image:
+      linear-gradient(rgba(247, 242, 235, 0.88), rgba(247, 242, 235, 0.88)),
+      url("./assets2/Seamless_pattern_with_tropical_leaf_palm.jpg");
+    background-size: 420px;
+    background-position: center;
+  }
+
+  .bg-reserve-section {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ivory);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.9)),
+      url("./assets2/Seamless_pattern_with_tropical_leaf_palm.jpg");
+    background-repeat: repeat;
+    background-size: 360px;
+    background-position: center;
+  }
+
+  .reserve-form-panel {
+    position: relative;
+    background: rgba(250, 247, 242, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(217, 204, 188, 0.65);
+    box-shadow: var(--lux-shadow);
+  }
+
+  .atmosphere-card {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .atmosphere-card__border {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .atmosphere-card__body {
+    position: relative;
+    z-index: 1;
+    margin: 0.65rem;
+    padding: 1.65rem 1.35rem 1.5rem;
+    background: rgba(247, 242, 235, 0.72);
+  }
+
+  .level-caption-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(18, 12, 8, 0.94) 0%,
+      rgba(18, 12, 8, 0.62) 38%,
+      rgba(18, 12, 8, 0.22) 68%,
+      transparent 100%
+    );
+  }
+
+  .level-caption-text {
+    color: #fff;
+    text-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.65),
+      0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
+  .page-hero-dark-text .heading-display,
+  .page-hero-dark-text h1 {
+    color: var(--cocoa-dark);
+  }
+
+  .page-hero-dark-text .label-eyebrow {
+    color: var(--cocoa);
+  }
+
+  .page-hero-dark-text p,
+  .page-hero-dark-text nav {
+    color: var(--ink);
+  }
+
+  .hero-dark-text .heading-display {
+    color: var(--cocoa-dark);
+  }
+
+  .hero-dark-text .hero-eyebrow {
+    color: var(--cocoa);
+    font-weight: 500;
+  }
+
   /* ── Ornate frame buttons ── */
   .lux-btn,
   .btn-primary,
   .btn-gold,
   .btn-outline,
   .btn-ghost-light {
-    @apply relative inline-flex items-center justify-center border-0 bg-transparent px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] font-normal;
+    @apply relative inline-flex items-center justify-center border-0 bg-transparent px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] font-medium;
     min-height: 3.25rem;
+    color: var(--ink);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, color 0.45s ease;
     will-change: transform;
   }
@@ -176,44 +327,28 @@
   .lux-btn-gold,
   .lux-btn-primary,
   .btn-gold,
-  .btn-primary {
+  .btn-primary,
+  .lux-btn-outline,
+  .lux-btn-ghost-light,
+  .btn-outline,
+  .btn-ghost-light {
     color: var(--ink);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
   }
   .lux-btn-gold::before,
   .lux-btn-primary::before,
   .btn-gold::before,
-  .btn-primary::before {
+  .btn-primary::before,
+  .lux-btn-outline::before,
+  .lux-btn-ghost-light::before,
+  .btn-outline::before,
+  .btn-ghost-light::before {
     background-image: url("./assets2/button.png");
     mix-blend-mode: lighten;
   }
   .lux-btn-gold:hover:not(:disabled),
   .lux-btn-primary:hover:not(:disabled),
   .btn-gold:hover:not(:disabled),
-  .btn-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    color: var(--cocoa-dark);
-  }
-  .lux-btn-gold:hover:not(:disabled)::before,
-  .lux-btn-primary:hover:not(:disabled)::before,
-  .btn-gold:hover:not(:disabled)::before,
-  .btn-primary:hover:not(:disabled)::before {
-    filter: brightness(1.04);
-  }
-
-  .lux-btn-outline,
-  .lux-btn-ghost-light,
-  .btn-outline,
-  .btn-ghost-light {
-    color: var(--cocoa);
-  }
-  .lux-btn-outline::before,
-  .lux-btn-ghost-light::before,
-  .btn-outline::before,
-  .btn-ghost-light::before {
-    background-image: url("./assets2/buttonborder.png");
-    mix-blend-mode: lighten;
-  }
+  .btn-primary:hover:not(:disabled),
   .lux-btn-outline:hover:not(:disabled),
   .lux-btn-ghost-light:hover:not(:disabled),
   .btn-outline:hover:not(:disabled),
@@ -221,11 +356,15 @@
     transform: translateY(-2px);
     color: var(--cocoa-dark);
   }
+  .lux-btn-gold:hover:not(:disabled)::before,
+  .lux-btn-primary:hover:not(:disabled)::before,
+  .btn-gold:hover:not(:disabled)::before,
+  .btn-primary:hover:not(:disabled)::before,
   .lux-btn-outline:hover:not(:disabled)::before,
   .lux-btn-ghost-light:hover:not(:disabled)::before,
   .btn-outline:hover:not(:disabled)::before,
   .btn-ghost-light:hover:not(:disabled)::before {
-    filter: brightness(1.08);
+    filter: brightness(1.04);
   }
 
   .lux-btn-ghost,
@@ -410,6 +549,16 @@
 
   .main-content { margin-left: 0; min-height: 100vh; width: 100%; }
 
+  .site-footer {
+    min-height: 22rem;
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer {
+      min-height: 24rem;
+    }
+  }
+
   .sidebar-frame-img {
     mix-blend-mode: lighten;
     filter: contrast(1.02);
@@ -461,7 +610,7 @@
     transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
   .sidebar-collapse-btn:hover {
-    transform: translateX(-40%) scale(1.06);
+    transform: translateX(-18%) scale(1.06);
     box-shadow: 0 6px 20px rgba(184, 138, 82, 0.55);
   }
 
@@ -511,13 +660,18 @@
   .level-emblem.level-emblem-img {
     background: transparent;
     border: none;
-    box-shadow: none;
-    width: 160px;
-    height: 160px;
+    box-shadow: 0 0 32px rgba(184, 138, 82, 0.35);
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    overflow: hidden;
   }
   .level-emblem-img-inner {
-    mix-blend-mode: lighten;
-    filter: contrast(1.08);
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 
   .trust-pill {

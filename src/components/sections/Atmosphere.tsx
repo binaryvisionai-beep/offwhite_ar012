@@ -1,17 +1,15 @@
-import { Link } from "@tanstack/react-router";
-import { Lamp, Palette, Globe, Music2, Play } from "lucide-react";
-import { Reveal, StaggerReveal, StaggerItem } from "../Reveal";
+import { Lamp, Palette, Globe, Music2, Play } from "lucide-react";import { Reveal, StaggerReveal, StaggerItem } from "../Reveal";
 import { ScriptLabel } from "@/components/luxury/ScriptLabel";
 import { ParallaxImage } from "@/components/luxury/ParallaxImage";
 import { LuxButton } from "@/components/luxury/LuxButton";
 import { ATMOSPHERE } from "@/lib/site-data";
-import { IMG } from "@/lib/images";
+import { IMG, UI } from "@/lib/images";
 
 const ICONS = { lantern: Lamp, interior: Palette, flavour: Globe, music: Music2 } as const;
 
 export function Atmosphere() {
   return (
-    <section id="atmosphere" className="bg-[var(--cream-warm)] section-pad bg-paper">
+    <section id="atmosphere" className="bg-section-unified section-pad">
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
           <div>
@@ -29,12 +27,15 @@ export function Atmosphere() {
                 const Icon = ICONS[item.icon as keyof typeof ICONS];
                 return (
                   <StaggerItem key={item.label}>
-                    <div className="group lux-card p-6 border border-[var(--border)]/50 bg-[var(--cream)]/60" data-cursor="hover">
-                      <div className="w-14 h-14 flex items-center justify-center rounded-full border border-[var(--gold)]/30 text-[var(--gold)] transition-all duration-700 group-hover:border-[var(--gold)] group-hover:shadow-[0_0_32px_rgba(184,138,82,0.25)] group-hover:scale-105">
-                        <Icon size={22} strokeWidth={1.2} />
+                    <div className="atmosphere-card group" data-cursor="hover">
+                      <div className="atmosphere-card__body">
+                        <div className="w-14 h-14 flex items-center justify-center rounded-full border border-[var(--gold)]/30 text-[var(--gold)] transition-all duration-700 group-hover:border-[var(--gold)] group-hover:shadow-[0_0_32px_rgba(184,138,82,0.25)] group-hover:scale-105">
+                          <Icon size={22} strokeWidth={1.2} />
+                        </div>
+                        <h3 className="mt-5 text-lg text-[var(--ink)] font-normal">{item.label}</h3>
+                        <p className="mt-2 text-[14px] text-[var(--ink)]/80 font-light leading-[1.85]">{item.desc}</p>
                       </div>
-                      <h3 className="mt-5 text-lg text-[var(--ink)] font-normal">{item.label}</h3>
-                      <p className="mt-2 text-[14px] text-[var(--ink-muted)] font-light leading-[1.85]">{item.desc}</p>
+                      <img src={UI.atmosphereCardBorder} alt="" className="atmosphere-card__border" aria-hidden />
                     </div>
                   </StaggerItem>
                 );
